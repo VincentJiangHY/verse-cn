@@ -1,0 +1,348 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verse 从零开始 · 中文学习手册</title><style>
+:root{--bg:#f7f8fa;--paper:#fff;--ink:#18232e;--muted:#526371;--line:#dce3e9;--accent:#176c71;--code:#172431;--soft:#eaf5f3}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}a{color:var(--accent);text-underline-offset:3px}aside{position:fixed;inset:0 auto 0 0;width:300px;padding:24px 20px;overflow:auto;background:var(--paper);border-right:1px solid var(--line)}aside strong{font-size:22px;letter-spacing:-.7px}aside .sub{color:var(--muted);font-size:12px;margin:0 0 16px}.group{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--muted);margin:18px 0 5px}.navlink{display:block;font-size:13px;line-height:1.45;padding:8px 5px;text-decoration:none;color:var(--ink);border-radius:6px}.navlink:hover{background:var(--soft)}.navlink span{color:var(--accent);font-variant-numeric:tabular-nums;margin-right:5px}.navlink.done:after{content:' ✓';color:var(--accent)}main{margin-left:300px;max-width:1240px;padding:38px 50px 80px}.hero{border-bottom:1px solid var(--line);padding:12px 0 28px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.6px}h1{font-size:clamp(32px,5vw,52px);line-height:1.14;letter-spacing:-1.4px;margin:12px 0}h2{font-size:27px;line-height:1.35;margin:5px 0 12px}h3{font-size:17px;margin:24px 0 6px}p{margin:0 0 12px}.muted,.refs{font-size:13px;color:var(--muted)}.stats{display:flex;gap:22px;flex-wrap:wrap;margin:22px 0}.stats b{font-size:25px;display:block;line-height:1.2}.stats div{font-size:12px;color:var(--muted)}.note{border-left:3px solid var(--accent);padding:10px 15px;background:var(--soft);margin:16px 0}.lesson{background:var(--paper);border:1px solid var(--line);padding:28px 32px;border-radius:12px;margin:24px 0}.goal{color:var(--muted);font-size:14px}.codehead{background:var(--code);color:#d0e1e7;padding:9px 14px 0;display:flex;align-items:center;justify-content:space-between;border-radius:8px 8px 0 0;font-size:12px;margin-top:18px}pre{margin:0;background:var(--code);color:#f0f5f8;padding:14px 18px 20px;overflow:auto;border-radius:0 0 8px 8px;font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4}button{cursor:pointer;border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:var(--paper);color:var(--ink);font:inherit;font-size:12px}.practice{padding:14px 18px;background:var(--bg);border-radius:8px;margin:22px 0}.practice h3{margin:0 0 6px}summary{cursor:pointer;color:var(--accent);font-weight:600}.answer{white-space:pre-wrap;margin:8px 0;font-size:14px}.finish{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px;font-size:14px;cursor:pointer}input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}.nextprev{display:flex;justify-content:space-between;margin-top:13px;font-size:13px}.search{width:100%;padding:9px;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink)}progress{width:100%;height:9px;accent-color:var(--accent)}.hidden{display:none!important}.mobile{display:none}#resources li{margin:5px 0}footer{font-size:12px;color:var(--muted)}@media(max-width:800px){aside{position:relative;width:auto;max-height:45vh;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:22px 16px}.lesson{padding:21px 17px}.mobile{display:block}.hero h1{font-size:36px}}@media print{aside,.copy,.finish,.nextprev{display:none}main{margin:0;padding:0;max-width:none}.lesson{break-inside:avoid;border:0;padding:10px 0}pre{white-space:pre-wrap}details>.answer{display:block}}
+</style></head><body><aside><strong>Verse / 中文手册</strong><p class="sub">从零开始 · v0.1 · 2026.11.29</p><input id="search" class="search" placeholder="搜索关键词、语法、章节…" aria-label="搜索教材"><p class="muted" style="margin:10px 0 0" id="count">0 / 25 已完成</p><progress id="progress" max="25" value="0"></progress><a class="navlink" href="#top">导读与学习方法</a><p class="group">01 / 编程基础</p><a href="#lesson1" class="navlink"><span>01</span> 认识程序：让计算机按指令做事</a><a href="#lesson2" class="navlink"><span>02</span> 开发环境与第一次运行</a><a href="#lesson3" class="navlink"><span>03</span> 代码的形状：缩进与注释</a><a href="#lesson4" class="navlink"><span>04</span> 常量、变量与赋值</a><a href="#lesson5" class="navlink"><span>05</span> 数据类型与运算</a><a href="#lesson6" class="navlink"><span>06</span> 比较、if 与 else</a><a href="#lesson7" class="navlink"><span>07</span> 循环：重复执行</a><p class="group">02 / 核心语言</p><a href="#lesson8" class="navlink"><span>08</span> 函数：把重复动作封装起来</a><a href="#lesson9" class="navlink"><span>09</span> 数组：一排有编号的抽屉</a><a href="#lesson10" class="navlink"><span>10</span> Map、Option、Tuple</a><a href="#lesson11" class="navlink"><span>11</span> 失败机制：不是所有失败都是错误</a><a href="#lesson12" class="navlink"><span>12</span> 效果系统与事务回滚</a><p class="group">03 / 程序设计</p><a href="#lesson13" class="navlink"><span>13</span> 枚举与结构体：整理数据</a><a href="#lesson14" class="navlink"><span>14</span> 类、对象与方法</a><a href="#lesson15" class="navlink"><span>15</span> 接口、继承与多态</a><a href="#lesson16" class="navlink"><span>16</span> 模块、作用域与访问权限</a><a href="#lesson17" class="navlink"><span>17</span> 事件：发生了什么再行动</a><p class="group">04 / 进阶与调试</p><a href="#lesson18" class="navlink"><span>18</span> 时间与异步：Sleep 和 suspends</a><a href="#lesson19" class="navlink"><span>19</span> 结构化并发：sync、race、rush、branch、spawn</a><a href="#lesson20" class="navlink"><span>20</span> 调试与日志：定位问题</a><a href="#lesson21" class="navlink"><span>21</span> 高级类型与持久化入门</a><p class="group">05 / 仿真与项目</p><a href="#lesson22" class="navlink"><span>22</span> Scene Graph：实体与组件</a><a href="#lesson23" class="navlink"><span>23</span> 三维位置、旋转与仿真</a><a href="#lesson24" class="navlink"><span>24</span> 综合项目：虚拟机器人自检</a><a href="#lesson25" class="navlink"><span>25</span> 毕业项目与后续学习</a><a class="navlink" href="#resources">参考资料与术语</a></aside><main id="top"><header class="hero"><div class="eyebrow">VERSE LEARNING HANDBOOK · 2026</div><h1>Verse 从零开始<br>中文学习手册</h1><p>不要求任何编程经验，不要求懂蓝图。以虚拟机器人、零件检测和故障报告为贯穿案例，先学会读懂程序，再学会自己写程序。</p><div class="stats"><div><b>25</b>课 · 初版</div><div><b>5</b>学习阶段</div><div><b>25</b>练习与参考答案</div></div><div class="note"><b>学习路线：</b>每天30–60分钟，按课顺序阅读、预测运行结果、亲手修改代码、检查日志。不要只复制代码。建议基础阶段4–6周、进阶和项目再4–8周，按实际理解程度调整。</div><p class="muted">版本说明：本书是根据已查阅的官方及社区资料重新组织的原创中文讲解，不是官方逐字翻译，也不是全部互联网资料的穷尽总结。以 UEFN 已公开文档为实践主线；Book of Verse 的开发分支可能包含尚未发布的特性。所有示例均未在本次会话中使用 UEFN 编译器实测，请以实际编译结果为准。标为概念示意的内容不是可运行代码。</p><h3>如何运行示例</h3><p>第2、17、24课提供完整设备文件；其他代码通常是片段。变量、调用和循环示例放在 OnBegin 或其他函数体内，函数、类、模块定义按其作用域放置。不要将每段代码原样叠加到同一个文件；重复名称会冲突。Sleep 需要 Simulation 模块，设备需要 Devices 模块。先用第2课模板验证环境。</p><p><a href="#lesson1">开始第1课 →</a> · <a href="https://versetrainer.dev/learn" target="_blank" rel="noopener">浏览器练习（第三方语言子集）</a> · <a href="#resources">原始参考来源</a></p><p id="matches" class="muted" aria-live="polite"></p></header><article class="lesson" id="lesson1" data-search="认识程序：让计算机按指令做事 分清程序、语言、编译器与运行环境。 想象你给虚拟机器人写一张工作单：检查电量、决定是否工作、报告结果。计算机不会猜测你的意图，只执行明确的指令。程序是指令的集合；算法是解决问题的步骤；编程语言是表达这些步骤的规则；编译器检查并转换程序；运行环境执行程序。Verse 是语言，UEFN 是目前重要的开发和测试环境。 Print(&quot;Hello, Verse!&quot;) Print 是输出信息的函数；括号内是交给它的内容；双引号表示文字。这里是函数体内的片段，不是完整文件。 用自己的话写出检查电量的三步算法。 读取电量；如果电量不足就停止；否则开始任务。算法可以先用中文写，再转换成代码。"><div class="eyebrow">LESSON 01 / 25</div><h2>认识程序：让计算机按指令做事</h2><p class="goal">学习目标：分清程序、语言、编译器与运行环境。</p><h3>先用人话理解</h3><p>想象你给虚拟机器人写一张工作单：检查电量、决定是否工作、报告结果。计算机不会猜测你的意图，只执行明确的指令。程序是指令的集合；算法是解决问题的步骤；编程语言是表达这些步骤的规则；编译器检查并转换程序；运行环境执行程序。Verse 是语言，UEFN 是目前重要的开发和测试环境。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Print(&quot;Hello, Verse!&quot;)</code></pre><h3>读懂这段示例</h3><p>Print 是输出信息的函数；括号内是交给它的内容；双引号表示文字。这里是函数体内的片段，不是完整文件。</p><div class="practice"><h3>动手练习</h3><p>用自己的话写出检查电量的三步算法。</p><details><summary>展开参考答案</summary><div class="answer">读取电量；如果电量不足就停止；否则开始任务。算法可以先用中文写，再转换成代码。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse" target="_blank" rel="noopener">Epic：Verse 语言入口</a> · <a href="https://dev.epicgames.com/documentation/fortnite/learn-the-basics-of-writing-code-in-verse" target="_blank" rel="noopener">Epic：零基础编程课程</a></p><label class="finish"><input type="checkbox" data-lesson="1"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#top">← 导读</a><a href="#lesson2">下一课 →</a></div></article><article class="lesson" id="lesson2" data-search="开发环境与第一次运行 知道在哪里写、编译、测试 Verse。 先用 Windows 上的 Epic Games Launcher 安装 UEFN 与 Fortnite；在 UEFN 创建项目，从 Verse Explorer 创建 Verse device，打开编辑器，构建 Verse 代码，把设备放入场景，再启动会话并开始游戏。Mac 用户可先做阅读和浏览器子集练习，但不能把浏览器解释器当作完整 UEFN 编译器。 using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+hello_device := class(creative_device):
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        Print(&quot;Hello, Verse!&quot;) 前两行导入模块；hello_device 是设备类；OnBegin 是游戏开始时的入口；override 表示覆盖父类方法；suspends 允许异步挂起；void 表示没有有用的返回值。先记住入口模板，不必立刻掌握所有术语。 将输出改成自己的第一条机器人日志。 把 Print 内的文字改成 &quot;Robot ready&quot;，重新构建、测试并在日志中确认。"><div class="eyebrow">LESSON 02 / 25</div><h2>开发环境与第一次运行</h2><p class="goal">学习目标：知道在哪里写、编译、测试 Verse。</p><h3>先用人话理解</h3><p>先用 Windows 上的 Epic Games Launcher 安装 UEFN 与 Fortnite；在 UEFN 创建项目，从 Verse Explorer 创建 Verse device，打开编辑器，构建 Verse 代码，把设备放入场景，再启动会话并开始游戏。Mac 用户可先做阅读和浏览器子集练习，但不能把浏览器解释器当作完整 UEFN 编译器。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+hello_device := class(creative_device):
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        Print(&quot;Hello, Verse!&quot;)</code></pre><h3>读懂这段示例</h3><p>前两行导入模块；hello_device 是设备类；OnBegin 是游戏开始时的入口；override 表示覆盖父类方法；suspends 允许异步挂起；void 表示没有有用的返回值。先记住入口模板，不必立刻掌握所有术语。</p><div class="practice"><h3>动手练习</h3><p>将输出改成自己的第一条机器人日志。</p><details><summary>展开参考答案</summary><div class="answer">把 Print 内的文字改成 &quot;Robot ready&quot;，重新构建、测试并在日志中确认。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/modify-and-run-your-first-verse-program-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：首次运行 Verse</a> · <a href="https://dev.epicgames.com/documentation/fortnite/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite?lang=en-US" target="_blank" rel="noopener">Epic：学习指引</a> · <a href="https://versetrainer.dev/learn" target="_blank" rel="noopener">VerseTrainer</a></p><label class="finish"><input type="checkbox" data-lesson="2"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson1">← 上一课</a><a href="#lesson3">下一课 →</a></div></article><article class="lesson" id="lesson3" data-search="代码的形状：缩进与注释 能辨认代码块、名称、字符串。 Verse 常用缩进表达从属关系。像会议大纲一样，缩进更深的行属于上面的代码块。建议统一使用四个空格。注释写给人阅读，不参与执行。名称大小写要一致；英文符号与中文全角符号不同。 Report():void =
+    # This is a comment
+    Print(&quot;Checking battery&quot;)
+    Print(&quot;Done&quot;) Report 是函数名称；冒号后是返回类型；等号后的缩进块是函数体。两条 Print 位于同一层，顺序执行。 删掉第二条 Print 的缩进会有什么风险？ 它不再属于原函数体，可能导致编译错误。恢复缩进再测试。"><div class="eyebrow">LESSON 03 / 25</div><h2>代码的形状：缩进与注释</h2><p class="goal">学习目标：能辨认代码块、名称、字符串。</p><h3>先用人话理解</h3><p>Verse 常用缩进表达从属关系。像会议大纲一样，缩进更深的行属于上面的代码块。建议统一使用四个空格。注释写给人阅读，不参与执行。名称大小写要一致；英文符号与中文全角符号不同。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Report():void =
+    # This is a comment
+    Print(&quot;Checking battery&quot;)
+    Print(&quot;Done&quot;)</code></pre><h3>读懂这段示例</h3><p>Report 是函数名称；冒号后是返回类型；等号后的缩进块是函数体。两条 Print 位于同一层，顺序执行。</p><div class="practice"><h3>动手练习</h3><p>删掉第二条 Print 的缩进会有什么风险？</p><details><summary>展开参考答案</summary><div class="answer">它不再属于原函数体，可能导致编译错误。恢复缩进再测试。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse" target="_blank" rel="noopener">Epic：Verse 语言入口</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-code-style-guide-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：代码风格</a></p><label class="finish"><input type="checkbox" data-lesson="3"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson2">← 上一课</a><a href="#lesson4">下一课 →</a></div></article><article class="lesson" id="lesson4" data-search="常量、变量与赋值 理解不可重新绑定的数据与可以修改的数据。 把常量想成贴好标签且不能换内容的记录，把变量想成可更新的仪表读数。Verse 默认鼓励不可变数据。声明时用 = 或 :=；更新 var 时用 set，而不是重新声明。 Name:string = &quot;Robot A&quot;
+var Battery:int = 80
+set Battery = 65
+Print(&quot;{Name}: {Battery}&quot;) Name 的类型为 string；Battery 声明为可变整数；set 修改现有变量；花括号把值放进文字中。 把初始电量设为100，然后减少15。 var Battery:int = 100
+set Battery = Battery - 15
+Print(&quot;{Battery}&quot;) # 85"><div class="eyebrow">LESSON 04 / 25</div><h2>常量、变量与赋值</h2><p class="goal">学习目标：理解不可重新绑定的数据与可以修改的数据。</p><h3>先用人话理解</h3><p>把常量想成贴好标签且不能换内容的记录，把变量想成可更新的仪表读数。Verse 默认鼓励不可变数据。声明时用 = 或 :=；更新 var 时用 set，而不是重新声明。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Name:string = &quot;Robot A&quot;
+var Battery:int = 80
+set Battery = 65
+Print(&quot;{Name}: {Battery}&quot;)</code></pre><h3>读懂这段示例</h3><p>Name 的类型为 string；Battery 声明为可变整数；set 修改现有变量；花括号把值放进文字中。</p><div class="practice"><h3>动手练习</h3><p>把初始电量设为100，然后减少15。</p><details><summary>展开参考答案</summary><div class="answer">var Battery:int = 100
+set Battery = Battery - 15
+Print(&quot;{Battery}&quot;) # 85</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/learn-the-basics-of-writing-code-in-verse" target="_blank" rel="noopener">Epic：零基础编程课程</a> · <a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a></p><label class="finish"><input type="checkbox" data-lesson="4"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson3">← 上一课</a><a href="#lesson5">下一课 →</a></div></article><article class="lesson" id="lesson5" data-search="数据类型与运算 理解 int、float、string、logic、void。 类型就像插座规格：整数适合数量，小数适合温度或距离，字符串适合名称，logic 保存 true/false。静态类型检查会提前发现很多混用错误。整数除法在 Verse 中可能失败，且结果涉及 rational；初学先用加减乘和明确的浮点运算。 Count:int = 3
+Temperature:float = 36.5
+IsReady:logic = true
+Cost:int = Count * 20
+Print(&quot;Total: {Cost}&quot;) Count 是整数；Temperature 是小数；IsReady 是逻辑值；Cost 是计算表达式的结果。不要把 &quot;3&quot; 当作整数。 5 个零件，每个 12 元，计算总价。 Count:int = 5
+Price:int = 12
+Total:int = Count * Price # 60"><div class="eyebrow">LESSON 05 / 25</div><h2>数据类型与运算</h2><p class="goal">学习目标：理解 int、float、string、logic、void。</p><h3>先用人话理解</h3><p>类型就像插座规格：整数适合数量，小数适合温度或距离，字符串适合名称，logic 保存 true/false。静态类型检查会提前发现很多混用错误。整数除法在 Verse 中可能失败，且结果涉及 rational；初学先用加减乘和明确的浮点运算。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Count:int = 3
+Temperature:float = 36.5
+IsReady:logic = true
+Cost:int = Count * 20
+Print(&quot;Total: {Cost}&quot;)</code></pre><h3>读懂这段示例</h3><p>Count 是整数；Temperature 是小数；IsReady 是逻辑值；Cost 是计算表达式的结果。不要把 &quot;3&quot; 当作整数。</p><div class="practice"><h3>动手练习</h3><p>5 个零件，每个 12 元，计算总价。</p><details><summary>展开参考答案</summary><div class="answer">Count:int = 5
+Price:int = 12
+Total:int = Count * Price # 60</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/learn-the-basics-of-writing-code-in-verse" target="_blank" rel="noopener">Epic：零基础编程课程</a> · <a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a></p><label class="finish"><input type="checkbox" data-lesson="5"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson4">← 上一课</a><a href="#lesson6">下一课 →</a></div></article><article class="lesson" id="lesson6" data-search="比较、if 与 else 让程序按条件选择不同动作。 Verse 的条件通常根据表达式成功或失败决定是否进入分支，而不是直接把所有表达式当作布尔值。比较中的 = 是相等检查，&lt;&gt; 是不等；更新变量仍用 set。logic 值通常用 ? 查询。 Battery:int = 18
+if (Battery &lt; 20):
+    Print(&quot;Charge required&quot;)
+else:
+    Print(&quot;Ready&quot;)
+Ready:logic = true
+if (Ready?):
+    Print(&quot;Start&quot;) 18 &lt; 20 成功，所以打印充电提醒；Ready? 在值为 true 时成功。 把阈值改为30；电量等于30时应继续工作。 if (Battery &lt; 30):
+    Print(&quot;Charge&quot;)
+else:
+    Print(&quot;Ready&quot;)"><div class="eyebrow">LESSON 06 / 25</div><h2>比较、if 与 else</h2><p class="goal">学习目标：让程序按条件选择不同动作。</p><h3>先用人话理解</h3><p>Verse 的条件通常根据表达式成功或失败决定是否进入分支，而不是直接把所有表达式当作布尔值。比较中的 = 是相等检查，&lt;&gt; 是不等；更新变量仍用 set。logic 值通常用 ? 查询。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Battery:int = 18
+if (Battery &lt; 20):
+    Print(&quot;Charge required&quot;)
+else:
+    Print(&quot;Ready&quot;)
+Ready:logic = true
+if (Ready?):
+    Print(&quot;Start&quot;)</code></pre><h3>读懂这段示例</h3><p>18 &lt; 20 成功，所以打印充电提醒；Ready? 在值为 true 时成功。</p><div class="practice"><h3>动手练习</h3><p>把阈值改为30；电量等于30时应继续工作。</p><details><summary>展开参考答案</summary><div class="answer">if (Battery &lt; 30):
+    Print(&quot;Charge&quot;)
+else:
+    Print(&quot;Ready&quot;)</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/basics-of-writing-code-9-failure-and-control-flow-in-verse?lang=en-US" target="_blank" rel="noopener">Epic：失败与流程控制</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-glossary" target="_blank" rel="noopener">Epic：术语表</a></p><label class="finish"><input type="checkbox" data-lesson="6"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson5">← 上一课</a><a href="#lesson7">下一课 →</a></div></article><article class="lesson" id="lesson7" data-search="循环：重复执行 使用 for、范围、loop 与 break。 循环适合重复检查零件。for 可以遍历范围或集合；范围 1..3 包含两端。loop 一直重复，直到 break 或取消；在异步运行中需要合理挂起，不能无休止地占用执行时间。 for (Index := 1..3):
+    Print(&quot;Check {Index}&quot;)
+var Count:int = 0
+loop:
+    set Count = Count + 1
+    if (Count &gt;= 3):
+        break for 输出1、2、3；loop 每轮加1，到3停止。第二段有明确终止条件。 打印第1到第5个零件编号。 for (Index := 1..5):
+    Print(&quot;Part {Index}&quot;)"><div class="eyebrow">LESSON 07 / 25</div><h2>循环：重复执行</h2><p class="goal">学习目标：使用 for、范围、loop 与 break。</p><h3>先用人话理解</h3><p>循环适合重复检查零件。for 可以遍历范围或集合；范围 1..3 包含两端。loop 一直重复，直到 break 或取消；在异步运行中需要合理挂起，不能无休止地占用执行时间。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>for (Index := 1..3):
+    Print(&quot;Check {Index}&quot;)
+var Count:int = 0
+loop:
+    set Count = Count + 1
+    if (Count &gt;= 3):
+        break</code></pre><h3>读懂这段示例</h3><p>for 输出1、2、3；loop 每轮加1，到3停止。第二段有明确终止条件。</p><div class="practice"><h3>动手练习</h3><p>打印第1到第5个零件编号。</p><details><summary>展开参考答案</summary><div class="answer">for (Index := 1..5):
+    Print(&quot;Part {Index}&quot;)</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/fortnite/learn-the-basics-of-writing-code-in-verse" target="_blank" rel="noopener">Epic：零基础编程课程</a></p><label class="finish"><input type="checkbox" data-lesson="7"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson6">← 上一课</a><a href="#lesson8">下一课 →</a></div></article><article class="lesson" id="lesson8" data-search="函数：把重复动作封装起来 定义、调用、有参数和返回值的函数。 函数像一台小机器：输入、处理、输出。它把工作拆成可复用单元。定义函数不代表立刻执行，调用时才执行。函数可以返回最后一个表达式的值，也可用 return 明确返回。 Add(A:int, B:int):int =
+    A + B
+
+Report(Name:string):void =
+    Print(&quot;Checking {Name}&quot;)
+
+# Inside OnBegin:
+# Total := Add(20, 30)
+# Report(&quot;Motor&quot;) A、B 是参数，int 是返回类型；调用 Add(20,30) 得到50。Report 不返回有用的值。函数定义放在类或合适的模块级位置，不要把注释后的示范调用误当作已执行。 写一个函数计算剩余电量：原电量减去消耗。 Remaining(Charge:int, Used:int):int =
+    Charge - Used"><div class="eyebrow">LESSON 08 / 25</div><h2>函数：把重复动作封装起来</h2><p class="goal">学习目标：定义、调用、有参数和返回值的函数。</p><h3>先用人话理解</h3><p>函数像一台小机器：输入、处理、输出。它把工作拆成可复用单元。定义函数不代表立刻执行，调用时才执行。函数可以返回最后一个表达式的值，也可用 return 明确返回。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Add(A:int, B:int):int =
+    A + B
+
+Report(Name:string):void =
+    Print(&quot;Checking {Name}&quot;)
+
+# Inside OnBegin:
+# Total := Add(20, 30)
+# Report(&quot;Motor&quot;)</code></pre><h3>读懂这段示例</h3><p>A、B 是参数，int 是返回类型；调用 Add(20,30) 得到50。Report 不返回有用的值。函数定义放在类或合适的模块级位置，不要把注释后的示范调用误当作已执行。</p><div class="practice"><h3>动手练习</h3><p>写一个函数计算剩余电量：原电量减去消耗。</p><details><summary>展开参考答案</summary><div class="answer">Remaining(Charge:int, Used:int):int =
+    Charge - Used</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/function-verse" target="_blank" rel="noopener">Epic：函数</a> · <a href="https://dev.epicgames.com/documentation/fortnite/learn-the-basics-of-writing-code-in-verse" target="_blank" rel="noopener">Epic：零基础编程课程</a></p><label class="finish"><input type="checkbox" data-lesson="8"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson7">← 上一课</a><a href="#lesson9">下一课 →</a></div></article><article class="lesson" id="lesson9" data-search="数组：一排有编号的抽屉 创建、遍历、安全读取数组。 数组存储一组同类型值。编号从0开始，不是1。访问不存在的下标会失败，必须处理。Length 是元素个数，不是最后一个下标。 Parts:[]string = array{&quot;Motor&quot;, &quot;Camera&quot;, &quot;Battery&quot;}
+for (Part : Parts):
+    Print(Part)
+if (First := Parts[0]):
+    Print(&quot;First: {First}&quot;) []string 表示字符串数组；array 创建数组；Parts[0] 可能失败，所以放在 if 内。 安全读取第三个零件；如果没有就输出 Missing。 if (Part := Parts[2]):
+    Print(Part)
+else:
+    Print(&quot;Missing&quot;)"><div class="eyebrow">LESSON 09 / 25</div><h2>数组：一排有编号的抽屉</h2><p class="goal">学习目标：创建、遍历、安全读取数组。</p><h3>先用人话理解</h3><p>数组存储一组同类型值。编号从0开始，不是1。访问不存在的下标会失败，必须处理。Length 是元素个数，不是最后一个下标。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Parts:[]string = array{&quot;Motor&quot;, &quot;Camera&quot;, &quot;Battery&quot;}
+for (Part : Parts):
+    Print(Part)
+if (First := Parts[0]):
+    Print(&quot;First: {First}&quot;)</code></pre><h3>读懂这段示例</h3><p>[]string 表示字符串数组；array 创建数组；Parts[0] 可能失败，所以放在 if 内。</p><div class="practice"><h3>动手练习</h3><p>安全读取第三个零件；如果没有就输出 Missing。</p><details><summary>展开参考答案</summary><div class="answer">if (Part := Parts[2]):
+    Print(Part)
+else:
+    Print(&quot;Missing&quot;)</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/fortnite/basics-of-writing-code-9-failure-and-control-flow-in-verse?lang=en-US" target="_blank" rel="noopener">Epic：失败与流程控制</a></p><label class="finish"><input type="checkbox" data-lesson="9"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson8">← 上一课</a><a href="#lesson10">下一课 →</a></div></article><article class="lesson" id="lesson10" data-search="Map、Option、Tuple 区分键值查找、可能缺失的值与固定组合。 Map 像通讯录，根据键查值；Option 像可能是空的盒子；Tuple 像固定格式的小包裹，按位置保存不同类型。Map 查找和 Option 解包都是可能失败的操作。 Temps:[string]int = map{&quot;Motor&quot; =&gt; 45, &quot;Battery&quot; =&gt; 30}
+if (T := Temps[&quot;Motor&quot;]):
+    Print(&quot;{T}&quot;)
+Reading:?int = option{80}
+if (Value := Reading?):
+    Print(&quot;{Value}&quot;)
+Pair:tuple(string, int) = (&quot;Motor&quot;, 45)
+Print(Pair(0)) Temps 的键是 string，值是 int；?int 表示可缺失整数；false 可表示空 Option；Pair(0) 读取元组第一项。 把 Reading 设为空并处理。 Reading:?int = false
+if (Value := Reading?):
+    Print(&quot;{Value}&quot;)
+else:
+    Print(&quot;No reading&quot;)"><div class="eyebrow">LESSON 10 / 25</div><h2>Map、Option、Tuple</h2><p class="goal">学习目标：区分键值查找、可能缺失的值与固定组合。</p><h3>先用人话理解</h3><p>Map 像通讯录，根据键查值；Option 像可能是空的盒子；Tuple 像固定格式的小包裹，按位置保存不同类型。Map 查找和 Option 解包都是可能失败的操作。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Temps:[string]int = map{&quot;Motor&quot; =&gt; 45, &quot;Battery&quot; =&gt; 30}
+if (T := Temps[&quot;Motor&quot;]):
+    Print(&quot;{T}&quot;)
+Reading:?int = option{80}
+if (Value := Reading?):
+    Print(&quot;{Value}&quot;)
+Pair:tuple(string, int) = (&quot;Motor&quot;, 45)
+Print(Pair(0))</code></pre><h3>读懂这段示例</h3><p>Temps 的键是 string，值是 int；?int 表示可缺失整数；false 可表示空 Option；Pair(0) 读取元组第一项。</p><div class="practice"><h3>动手练习</h3><p>把 Reading 设为空并处理。</p><details><summary>展开参考答案</summary><div class="answer">Reading:?int = false
+if (Value := Reading?):
+    Print(&quot;{Value}&quot;)
+else:
+    Print(&quot;No reading&quot;)</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-glossary" target="_blank" rel="noopener">Epic：术语表</a></p><label class="finish"><input type="checkbox" data-lesson="10"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson9">← 上一课</a><a href="#lesson11">下一课 →</a></div></article><article class="lesson" id="lesson11" data-search="失败机制：不是所有失败都是错误 理解 failable expression、failure context 与安全访问。 读取一个不存在的零件本来就是正常业务情况。Verse 用失败机制表达这种可能性，并要求在合适的上下文中尝试。if 条件部分就是一种常见失败上下文。不要把 Print 这种不可回滚操作放进条件检查部分。 Parts := array{&quot;Motor&quot;, &quot;Camera&quot;}
+if (Item := Parts[5]):
+    Print(Item)
+else:
+    Print(&quot;No such part&quot;) Parts[5] 不存在，因此条件失败，执行 else；程序不需要因为这种情况崩溃。Print 在分支体内，而不是条件内。 为什么不能直接写 Item := Parts[5]？ 数组读取可能失败，编译器通常要求它出现在允许失败的上下文中。用 if 处理成功和失败两种路径。"><div class="eyebrow">LESSON 11 / 25</div><h2>失败机制：不是所有失败都是错误</h2><p class="goal">学习目标：理解 failable expression、failure context 与安全访问。</p><h3>先用人话理解</h3><p>读取一个不存在的零件本来就是正常业务情况。Verse 用失败机制表达这种可能性，并要求在合适的上下文中尝试。if 条件部分就是一种常见失败上下文。不要把 Print 这种不可回滚操作放进条件检查部分。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Parts := array{&quot;Motor&quot;, &quot;Camera&quot;}
+if (Item := Parts[5]):
+    Print(Item)
+else:
+    Print(&quot;No such part&quot;)</code></pre><h3>读懂这段示例</h3><p>Parts[5] 不存在，因此条件失败，执行 else；程序不需要因为这种情况崩溃。Print 在分支体内，而不是条件内。</p><div class="practice"><h3>动手练习</h3><p>为什么不能直接写 Item := Parts[5]？</p><details><summary>展开参考答案</summary><div class="answer">数组读取可能失败，编译器通常要求它出现在允许失败的上下文中。用 if 处理成功和失败两种路径。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/basics-of-writing-code-9-failure-and-control-flow-in-verse?lang=en-US" target="_blank" rel="noopener">Epic：失败与流程控制</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-glossary" target="_blank" rel="noopener">Epic：术语表</a></p><label class="finish"><input type="checkbox" data-lesson="11"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson10">← 上一课</a><a href="#lesson12">下一课 →</a></div></article><article class="lesson" id="lesson12" data-search="效果系统与事务回滚 理解 decides、transacts 及失败后撤销的概念。 效果描述函数可能做什么。decides 允许函数失败；在当前 UEFN 常见规则中，用户定义的 decides 函数搭配 transacts，并用方括号调用。失败上下文中可回滚的修改在后续条件失败时会撤销；不能据此假定任意外部设备动作也可撤销。 CheckCharge(Battery:int)&lt;transacts&gt;&lt;decides&gt;:void =
+    Battery &gt;= 20
+
+# Inside OnBegin:
+# if (CheckCharge[25]):
+#     Print(&quot;Ready&quot;) 函数通过比较决定成功或失败；调用用 [] 而不是 ()。这与返回 logic 的普通函数不同。 用相同思路写一个温度必须低于70的检查。 CheckTemperature(T:int)&lt;transacts&gt;&lt;decides&gt;:void =
+    T &lt; 70"><div class="eyebrow">LESSON 12 / 25</div><h2>效果系统与事务回滚</h2><p class="goal">学习目标：理解 decides、transacts 及失败后撤销的概念。</p><h3>先用人话理解</h3><p>效果描述函数可能做什么。decides 允许函数失败；在当前 UEFN 常见规则中，用户定义的 decides 函数搭配 transacts，并用方括号调用。失败上下文中可回滚的修改在后续条件失败时会撤销；不能据此假定任意外部设备动作也可撤销。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>CheckCharge(Battery:int)&lt;transacts&gt;&lt;decides&gt;:void =
+    Battery &gt;= 20
+
+# Inside OnBegin:
+# if (CheckCharge[25]):
+#     Print(&quot;Ready&quot;)</code></pre><h3>读懂这段示例</h3><p>函数通过比较决定成功或失败；调用用 [] 而不是 ()。这与返回 logic 的普通函数不同。</p><div class="practice"><h3>动手练习</h3><p>用相同思路写一个温度必须低于70的检查。</p><details><summary>展开参考答案</summary><div class="answer">CheckTemperature(T:int)&lt;transacts&gt;&lt;decides&gt;:void =
+    T &lt; 70</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/decides" target="_blank" rel="noopener">Epic：decides</a> · <a href="https://dev.epicgames.com/documentation/fortnite/speculative-execution" target="_blank" rel="noopener">Epic：试探执行</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-code-style-guide-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：代码风格</a></p><label class="finish"><input type="checkbox" data-lesson="12"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson11">← 上一课</a><a href="#lesson13">下一课 →</a></div></article><article class="lesson" id="lesson13" data-search="枚举与结构体：整理数据 用 enum 表示有限状态，用 struct 组合字段。 机器人状态不应随意写成不同的字符串。枚举将合法选项明确列出来；结构体把一组相关字段放在一起，适合描述一条测量记录。 robot_state := enum{Idle, Working, Charging, Fault}
+reading := struct:
+    Battery:int = 100
+    Temperature:float = 25.0
+
+# Inside a function:
+# R := reading{Battery := 60, Temperature := 40.0}
+# State := robot_state.Idle 这两个类型定义放在模块级或合适作用域；reading{...} 创建记录；robot_state.Idle 表示一个合法状态。 增加 Maintenance 状态，并创建电量25的记录。 robot_state := enum{Idle, Working, Charging, Fault, Maintenance}
+# In function: R := reading{Battery := 25}"><div class="eyebrow">LESSON 13 / 25</div><h2>枚举与结构体：整理数据</h2><p class="goal">学习目标：用 enum 表示有限状态，用 struct 组合字段。</p><h3>先用人话理解</h3><p>机器人状态不应随意写成不同的字符串。枚举将合法选项明确列出来；结构体把一组相关字段放在一起，适合描述一条测量记录。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>robot_state := enum{Idle, Working, Charging, Fault}
+reading := struct:
+    Battery:int = 100
+    Temperature:float = 25.0
+
+# Inside a function:
+# R := reading{Battery := 60, Temperature := 40.0}
+# State := robot_state.Idle</code></pre><h3>读懂这段示例</h3><p>这两个类型定义放在模块级或合适作用域；reading{...} 创建记录；robot_state.Idle 表示一个合法状态。</p><div class="practice"><h3>动手练习</h3><p>增加 Maintenance 状态，并创建电量25的记录。</p><details><summary>展开参考答案</summary><div class="answer">robot_state := enum{Idle, Working, Charging, Fault, Maintenance}
+# In function: R := reading{Battery := 25}</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-glossary" target="_blank" rel="noopener">Epic：术语表</a></p><label class="finish"><input type="checkbox" data-lesson="13"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson12">← 上一课</a><a href="#lesson14">下一课 →</a></div></article><article class="lesson" id="lesson14" data-search="类、对象与方法 理解 class、实例、字段和方法。 类像产品设计图，对象是按设计图造出的具体设备。字段保存状态，方法描述动作。两个对象可以有不同的电量。 robot := class:
+    Name:string = &quot;Robot&quot;
+    var Battery:int = 100
+    Consume(Amount:int):void =
+        set Battery = Battery - Amount
+
+# Inside a function:
+# R := robot{Name := &quot;A&quot;}
+# R.Consume(10)
+# Print(&quot;{R.Battery}&quot;) robot 是类型；R 是实例；Consume 修改该实例的字段。这里是教学模型，未检查负电量，实际应用应增加边界检查。 创建 A、B 两个对象，仅让 A 消耗10。 A := robot{Name := &quot;A&quot;}
+B := robot{Name := &quot;B&quot;}
+A.Consume(10)
+# A=90, B=100"><div class="eyebrow">LESSON 14 / 25</div><h2>类、对象与方法</h2><p class="goal">学习目标：理解 class、实例、字段和方法。</p><h3>先用人话理解</h3><p>类像产品设计图，对象是按设计图造出的具体设备。字段保存状态，方法描述动作。两个对象可以有不同的电量。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>robot := class:
+    Name:string = &quot;Robot&quot;
+    var Battery:int = 100
+    Consume(Amount:int):void =
+        set Battery = Battery - Amount
+
+# Inside a function:
+# R := robot{Name := &quot;A&quot;}
+# R.Consume(10)
+# Print(&quot;{R.Battery}&quot;)</code></pre><h3>读懂这段示例</h3><p>robot 是类型；R 是实例；Consume 修改该实例的字段。这里是教学模型，未检查负电量，实际应用应增加边界检查。</p><div class="practice"><h3>动手练习</h3><p>创建 A、B 两个对象，仅让 A 消耗10。</p><details><summary>展开参考答案</summary><div class="answer">A := robot{Name := &quot;A&quot;}
+B := robot{Name := &quot;B&quot;}
+A.Consume(10)
+# A=90, B=100</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-glossary" target="_blank" rel="noopener">Epic：术语表</a></p><label class="finish"><input type="checkbox" data-lesson="14"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson13">← 上一课</a><a href="#lesson15">下一课 →</a></div></article><article class="lesson" id="lesson15" data-search="接口、继承与多态 理解共同契约与复用。 接口像维修插头的规格，约定设备必须提供某个方法；继承是从已有类扩展。多态意味着不同设备可通过共同接口执行检查。优先理解组合与接口，不要为复用而滥用继承。 diagnosable := interface:
+    Diagnose():void
+
+motor := class(diagnosable):
+    Diagnose&lt;override&gt;():void =
+        Print(&quot;Motor checked&quot;)
+
+# In a function: M := motor{}
+# M.Diagnose() 接口定义方法契约；motor 实现它；override 标明实现或覆盖。 写一个 camera 类实现同一接口。 camera := class(diagnosable):
+    Diagnose&lt;override&gt;():void =
+        Print(&quot;Camera checked&quot;)"><div class="eyebrow">LESSON 15 / 25</div><h2>接口、继承与多态</h2><p class="goal">学习目标：理解共同契约与复用。</p><h3>先用人话理解</h3><p>接口像维修插头的规格，约定设备必须提供某个方法；继承是从已有类扩展。多态意味着不同设备可通过共同接口执行检查。优先理解组合与接口，不要为复用而滥用继承。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>diagnosable := interface:
+    Diagnose():void
+
+motor := class(diagnosable):
+    Diagnose&lt;override&gt;():void =
+        Print(&quot;Motor checked&quot;)
+
+# In a function: M := motor{}
+# M.Diagnose()</code></pre><h3>读懂这段示例</h3><p>接口定义方法契约；motor 实现它；override 标明实现或覆盖。</p><div class="practice"><h3>动手练习</h3><p>写一个 camera 类实现同一接口。</p><details><summary>展开参考答案</summary><div class="answer">camera := class(diagnosable):
+    Diagnose&lt;override&gt;():void =
+        Print(&quot;Camera checked&quot;)</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-glossary" target="_blank" rel="noopener">Epic：术语表</a></p><label class="finish"><input type="checkbox" data-lesson="15"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson14">← 上一课</a><a href="#lesson16">下一课 →</a></div></article><article class="lesson" id="lesson16" data-search="模块、作用域与访问权限 理解 using、module、public 和 private。 模块像工具箱，不需要把所有程序放一个文件。作用域决定名字在哪里可见；访问权限控制其他代码是否可以使用声明。不要把所有内部状态都公开。 Diagnostics := module:
+    StatusLabel&lt;public&gt;():string = &quot;Ready&quot;
+
+# In a function within an accessible scope:
+# Label := Diagnostics.StatusLabel() Diagnostics 是模块；StatusLabel 是公开函数；using 可导入官方模块或项目中的模块路径。实际跨文件可见性由项目路径和访问级别决定。 如果函数只供内部使用，应考虑什么？ 不随意标 public；根据作用域使用合适的访问权限，参阅当前版本的 specifiers。"><div class="eyebrow">LESSON 16 / 25</div><h2>模块、作用域与访问权限</h2><p class="goal">学习目标：理解 using、module、public 和 private。</p><h3>先用人话理解</h3><p>模块像工具箱，不需要把所有程序放一个文件。作用域决定名字在哪里可见；访问权限控制其他代码是否可以使用声明。不要把所有内部状态都公开。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Diagnostics := module:
+    StatusLabel&lt;public&gt;():string = &quot;Ready&quot;
+
+# In a function within an accessible scope:
+# Label := Diagnostics.StatusLabel()</code></pre><h3>读懂这段示例</h3><p>Diagnostics 是模块；StatusLabel 是公开函数；using 可导入官方模块或项目中的模块路径。实际跨文件可见性由项目路径和访问级别决定。</p><div class="practice"><h3>动手练习</h3><p>如果函数只供内部使用，应考虑什么？</p><details><summary>展开参考答案</summary><div class="answer">不随意标 public；根据作用域使用合适的访问权限，参阅当前版本的 specifiers。</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-code-style-guide-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：代码风格</a></p><label class="finish"><input type="checkbox" data-lesson="16"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson15">← 上一课</a><a href="#lesson17">下一课 →</a></div></article><article class="lesson" id="lesson17" data-search="事件：发生了什么再行动 理解订阅、回调和设备引用。 事件像门铃：按钮按下后通知订阅者，回调才运行。不要不断扫描按钮状态。UEFN 中 @editable 允许在编辑器里给字段绑定真实场景设备。 using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+button_demo := class(creative_device):
+    @editable
+    Button:button_device = button_device{}
+
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        Button.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        Print(&quot;Button pressed&quot;) 这是完整设备示例。把设备加入场景，在 Details 中关联实际按钮；Subscribe 注册处理函数，Agent 是触发交互的参与者。可保存 Subscribe 返回的 cancelable 并按生命周期取消订阅。 把回调输出改成 Start diagnostic，连续按两次。 修改 Print 文本；预期两次交互产生两次日志。"><div class="eyebrow">LESSON 17 / 25</div><h2>事件：发生了什么再行动</h2><p class="goal">学习目标：理解订阅、回调和设备引用。</p><h3>先用人话理解</h3><p>事件像门铃：按钮按下后通知订阅者，回调才运行。不要不断扫描按钮状态。UEFN 中 @editable 允许在编辑器里给字段绑定真实场景设备。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+button_demo := class(creative_device):
+    @editable
+    Button:button_device = button_device{}
+
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        Button.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        Print(&quot;Button pressed&quot;)</code></pre><h3>读懂这段示例</h3><p>这是完整设备示例。把设备加入场景，在 Details 中关联实际按钮；Subscribe 注册处理函数，Agent 是触发交互的参与者。可保存 Subscribe 返回的 cancelable 并按生命周期取消订阅。</p><div class="practice"><h3>动手练习</h3><p>把回调输出改成 Start diagnostic，连续按两次。</p><details><summary>展开参考答案</summary><div class="answer">修改 Print 文本；预期两次交互产生两次日志。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-api" target="_blank" rel="noopener">Epic：Verse API</a> · <a href="https://dev.epicgames.com/documentation/fortnite/modify-and-run-your-first-verse-program-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：首次运行 Verse</a></p><label class="finish"><input type="checkbox" data-lesson="17"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson16">← 上一课</a><a href="#lesson18">下一课 →</a></div></article><article class="lesson" id="lesson18" data-search="时间与异步：Sleep 和 suspends 理解等待不等于阻塞整个模拟。 机器人测量可等待两秒再报告。Sleep 是仿真时间中的挂起点，使其他工作有机会继续。suspends 标记异步函数。普通同步回调不应直接调用需要挂起的函数。 Countdown()&lt;suspends&gt;:void =
+    Print(&quot;3&quot;)
+    Sleep(1.0)
+    Print(&quot;2&quot;)
+    Sleep(1.0)
+    Print(&quot;1&quot;)
+    Sleep(1.0)
+    Print(&quot;Go&quot;) 需要 /Verse.org/Simulation。该方法可从 OnBegin 等异步上下文调用。Sleep 参数为秒；此例总等待约3秒（仿真时间）。 写一个等待2秒再打印 Ready 的函数。 WaitReady()&lt;suspends&gt;:void =
+    Sleep(2.0)
+    Print(&quot;Ready&quot;)"><div class="eyebrow">LESSON 18 / 25</div><h2>时间与异步：Sleep 和 suspends</h2><p class="goal">学习目标：理解等待不等于阻塞整个模拟。</p><h3>先用人话理解</h3><p>机器人测量可等待两秒再报告。Sleep 是仿真时间中的挂起点，使其他工作有机会继续。suspends 标记异步函数。普通同步回调不应直接调用需要挂起的函数。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Countdown()&lt;suspends&gt;:void =
+    Print(&quot;3&quot;)
+    Sleep(1.0)
+    Print(&quot;2&quot;)
+    Sleep(1.0)
+    Print(&quot;1&quot;)
+    Sleep(1.0)
+    Print(&quot;Go&quot;)</code></pre><h3>读懂这段示例</h3><p>需要 /Verse.org/Simulation。该方法可从 OnBegin 等异步上下文调用。Sleep 参数为秒；此例总等待约3秒（仿真时间）。</p><div class="practice"><h3>动手练习</h3><p>写一个等待2秒再打印 Ready 的函数。</p><details><summary>展开参考答案</summary><div class="answer">WaitReady()&lt;suspends&gt;:void =
+    Sleep(2.0)
+    Print(&quot;Ready&quot;)</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/time-flow?lang=en-US" target="_blank" rel="noopener">Epic：时间流</a> · <a href="https://dev.epicgames.com/documentation/fortnite/debugging-and-troubleshooting-in-verse" target="_blank" rel="noopener">Epic：调试与排错</a></p><label class="finish"><input type="checkbox" data-lesson="18"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson17">← 上一课</a><a href="#lesson19">下一课 →</a></div></article><article class="lesson" id="lesson19" data-search="结构化并发：sync、race、rush、branch、spawn 能根据任务生命周期选择并发结构。 sync 等所有分支完成；race 等最快完成并取消其他分支；rush 先取得最早完成的结果，其他分支可以继续到相关异步作用域结束；branch 启动子任务并继续执行，受外层作用域约束；spawn 属于非结构化并发，尽量少用，避免任务失控。并发不等同于多 CPU 核并行。 Test()&lt;suspends&gt;:void =
+    sync:
+        Sleep(1.0)
+        Sleep(2.0)
+    Print(&quot;Both done&quot;)
+    race:
+        Sleep(1.0)
+        Sleep(5.0)
+    Print(&quot;First done&quot;) sync 约2秒后继续；race 约1秒后继续并取消慢分支。需导入 Simulation。此示范不涉及真实硬件动作。 需要两个传感器都完成检测，用哪个？需要检测或超时先发生，用哪个？ 前者 sync；后者 race。对于外部副作用，取消任务并不保证已经发生的物理动作被撤销。"><div class="eyebrow">LESSON 19 / 25</div><h2>结构化并发：sync、race、rush、branch、spawn</h2><p class="goal">学习目标：能根据任务生命周期选择并发结构。</p><h3>先用人话理解</h3><p>sync 等所有分支完成；race 等最快完成并取消其他分支；rush 先取得最早完成的结果，其他分支可以继续到相关异步作用域结束；branch 启动子任务并继续执行，受外层作用域约束；spawn 属于非结构化并发，尽量少用，避免任务失控。并发不等同于多 CPU 核并行。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Test()&lt;suspends&gt;:void =
+    sync:
+        Sleep(1.0)
+        Sleep(2.0)
+    Print(&quot;Both done&quot;)
+    race:
+        Sleep(1.0)
+        Sleep(5.0)
+    Print(&quot;First done&quot;)</code></pre><h3>读懂这段示例</h3><p>sync 约2秒后继续；race 约1秒后继续并取消慢分支。需导入 Simulation。此示范不涉及真实硬件动作。</p><div class="practice"><h3>动手练习</h3><p>需要两个传感器都完成检测，用哪个？需要检测或超时先发生，用哪个？</p><details><summary>展开参考答案</summary><div class="answer">前者 sync；后者 race。对于外部副作用，取消任务并不保证已经发生的物理动作被撤销。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/time-flow?lang=en-US" target="_blank" rel="noopener">Epic：时间流</a> · <a href="https://dev.epicgames.com/documentation/fortnite/structured-concurrency?lang=en-US" target="_blank" rel="noopener">Epic：结构化并发</a> · <a href="https://dev.epicgames.com/documentation/fortnite/debugging-and-troubleshooting-in-verse" target="_blank" rel="noopener">Epic：调试与排错</a></p><label class="finish"><input type="checkbox" data-lesson="19"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson18">← 上一课</a><a href="#lesson20">下一课 →</a></div></article><article class="lesson" id="lesson20" data-search="调试与日志：定位问题 区分编译错误、逻辑错误、运行问题。 编译错误是写法或类型不符合规则；逻辑错误是能运行但结果不对；运行问题还可能来自场景绑定和生命周期。按最小复现、检查日志、修改一个变量、重测的顺序排查。 Battery:int = 19
+Print(&quot;Battery before check: {Battery}&quot;)
+if (Battery &lt; 20):
+    Print(&quot;Branch: charge&quot;)
+else:
+    Print(&quot;Branch: ready&quot;) 日志显示真实输入和进入的分支。若没有任何输出，先检查代码是否构建成功、设备是否被放进场景、游戏是否开始。 测试电量19、20、21分别应输出什么分支？ 19：charge；20、21：ready。边界测试可发现 &lt; 和 &lt;= 混用。"><div class="eyebrow">LESSON 20 / 25</div><h2>调试与日志：定位问题</h2><p class="goal">学习目标：区分编译错误、逻辑错误、运行问题。</p><h3>先用人话理解</h3><p>编译错误是写法或类型不符合规则；逻辑错误是能运行但结果不对；运行问题还可能来自场景绑定和生命周期。按最小复现、检查日志、修改一个变量、重测的顺序排查。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Battery:int = 19
+Print(&quot;Battery before check: {Battery}&quot;)
+if (Battery &lt; 20):
+    Print(&quot;Branch: charge&quot;)
+else:
+    Print(&quot;Branch: ready&quot;)</code></pre><h3>读懂这段示例</h3><p>日志显示真实输入和进入的分支。若没有任何输出，先检查代码是否构建成功、设备是否被放进场景、游戏是否开始。</p><div class="practice"><h3>动手练习</h3><p>测试电量19、20、21分别应输出什么分支？</p><details><summary>展开参考答案</summary><div class="answer">19：charge；20、21：ready。边界测试可发现 &lt; 和 &lt;= 混用。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/debugging-and-troubleshooting-in-verse" target="_blank" rel="noopener">Epic：调试与排错</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-code-style-guide-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：代码风格</a></p><label class="finish"><input type="checkbox" data-lesson="20"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson19">← 上一课</a><a href="#lesson21">下一课 →</a></div></article><article class="lesson" id="lesson21" data-search="高级类型与持久化入门 知道泛型、类型约束及跨会话保存的边界。 泛型允许同一逻辑适用于不同类型，但需要满足相应约束。持久化和普通变量不同：会话结束后仍可保留指定数据。UEFN 常见做法是模块级 weak_map(player, t)，其中 t 必须符合可持久化要求。发布后修改数据结构要特别谨慎。 Identity(Value:t where t:type):t =
+    Value
+
+# In a function:
+# N := Identity(42)
+# Text := Identity(&quot;Motor&quot;) 这是参数化函数的示意写法，实际以当前编译器版本为准。持久化示例不在此处伪造完整存档流程，使用官方模板练习，检查版本兼容和容量。 为什么不能把普通局部变量当作永久存档？ 局部变量的生命周期有限，跨会话保存需要受支持的持久化机制、类型和作用域。"><div class="eyebrow">LESSON 21 / 25</div><h2>高级类型与持久化入门</h2><p class="goal">学习目标：知道泛型、类型约束及跨会话保存的边界。</p><h3>先用人话理解</h3><p>泛型允许同一逻辑适用于不同类型，但需要满足相应约束。持久化和普通变量不同：会话结束后仍可保留指定数据。UEFN 常见做法是模块级 weak_map(player, t)，其中 t 必须符合可持久化要求。发布后修改数据结构要特别谨慎。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>Identity(Value:t where t:type):t =
+    Value
+
+# In a function:
+# N := Identity(42)
+# Text := Identity(&quot;Motor&quot;)</code></pre><h3>读懂这段示例</h3><p>这是参数化函数的示意写法，实际以当前编译器版本为准。持久化示例不在此处伪造完整存档流程，使用官方模板练习，检查版本兼容和容量。</p><div class="practice"><h3>动手练习</h3><p>为什么不能把普通局部变量当作永久存档？</p><details><summary>展开参考答案</summary><div class="answer">局部变量的生命周期有限，跨会话保存需要受支持的持久化机制、类型和作用域。</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/using-persistable-data-in-verse" target="_blank" rel="noopener">Epic：持久化</a></p><label class="finish"><input type="checkbox" data-lesson="21"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson20">← 上一课</a><a href="#lesson22">下一课 →</a></div></article><article class="lesson" id="lesson22" data-search="Scene Graph：实体与组件 理解 Entity、Component、Prefab 的分工。 实体是场景中的对象容器，组件提供变换、网格或行为等能力，预制体让一组配置可以复用。像机器人整机由底座、电机、传感器组成一样，一个虚拟对象可拥有多个组件。具体 API 与生命周期会变化，先读当前官方文档再写自定义组件。 实体：VirtualRobot
+  ├─ 底座（子实体）
+  ├─ 摄像头（子实体）
+  └─ Diagnostics（概念上的行为组件） 上面是场景结构示意，不是 Verse 代码。实践：在 UEFN 按官方教程创建实体，添加组件，将其制成 prefab，再测试自定义组件。生命周期以当前文档为准，不将 creative_device 的 OnBegin 直接套到所有组件。 为什么不把所有行为写在一个组件里？ 拆分独立职责可以复用、测试和替换组件，降低依赖。"><div class="eyebrow">LESSON 22 / 25</div><h2>Scene Graph：实体与组件</h2><p class="goal">学习目标：理解 Entity、Component、Prefab 的分工。</p><h3>先用人话理解</h3><p>实体是场景中的对象容器，组件提供变换、网格或行为等能力，预制体让一组配置可以复用。像机器人整机由底座、电机、传感器组成一样，一个虚拟对象可拥有多个组件。具体 API 与生命周期会变化，先读当前官方文档再写自定义组件。</p><div class="codehead"><span>场景结构 / 伪代码</span><button class="copy" type="button">复制</button></div><pre><code>实体：VirtualRobot
+  ├─ 底座（子实体）
+  ├─ 摄像头（子实体）
+  └─ Diagnostics（概念上的行为组件）</code></pre><h3>读懂这段示例</h3><p>上面是场景结构示意，不是 Verse 代码。实践：在 UEFN 按官方教程创建实体，添加组件，将其制成 prefab，再测试自定义组件。生命周期以当前文档为准，不将 creative_device 的 OnBegin 直接套到所有组件。</p><div class="practice"><h3>动手练习</h3><p>为什么不把所有行为写在一个组件里？</p><details><summary>展开参考答案</summary><div class="answer">拆分独立职责可以复用、测试和替换组件，降低依赖。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/en-us/fortnite/scene-graph-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：Scene Graph</a> · <a href="https://dev.epicgames.com/documentation/fortnite/creating-your-own-component-using-verse-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：自定义组件</a></p><label class="finish"><input type="checkbox" data-lesson="22"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson21">← 上一课</a><a href="#lesson23">下一课 →</a></div></article><article class="lesson" id="lesson23" data-search="三维位置、旋转与仿真 理解坐标、变换、局部与全局空间。 位置是对象在哪里，旋转是面向哪里，缩放是大小。局部坐标相对于父对象，全局坐标相对于世界。移动父实体时，子实体可能随之移动。Scene Graph 与其他 Unreal API 的坐标约定、单位和类型可能不同，不能凭经验直接混用。 概念练习（非代码）
+世界坐标：机器人底座
+局部坐标：摄像头相对于底座的偏移
+父对象移动 → 子对象的世界位置随之变化 先在编辑器内移动父实体并观察子实体。再使用当前版本的 transform / spatial math API 实现读取位置。 如果摄像头局部位置不变，底座移动后其世界位置一定不变吗？ 不一定；通常会随父实体变换而改变。"><div class="eyebrow">LESSON 23 / 25</div><h2>三维位置、旋转与仿真</h2><p class="goal">学习目标：理解坐标、变换、局部与全局空间。</p><h3>先用人话理解</h3><p>位置是对象在哪里，旋转是面向哪里，缩放是大小。局部坐标相对于父对象，全局坐标相对于世界。移动父实体时，子实体可能随之移动。Scene Graph 与其他 Unreal API 的坐标约定、单位和类型可能不同，不能凭经验直接混用。</p><div class="codehead"><span>场景结构 / 伪代码</span><button class="copy" type="button">复制</button></div><pre><code>概念练习（非代码）
+世界坐标：机器人底座
+局部坐标：摄像头相对于底座的偏移
+父对象移动 → 子对象的世界位置随之变化</code></pre><h3>读懂这段示例</h3><p>先在编辑器内移动父实体并观察子实体。再使用当前版本的 transform / spatial math API 实现读取位置。</p><div class="practice"><h3>动手练习</h3><p>如果摄像头局部位置不变，底座移动后其世界位置一定不变吗？</p><details><summary>展开参考答案</summary><div class="answer">不一定；通常会随父实体变换而改变。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/en-us/fortnite/scene-graph-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：Scene Graph</a> · <a href="https://dev.epicgames.com/documentation/fortnite/creating-your-own-component-using-verse-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：自定义组件</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-api" target="_blank" rel="noopener">Epic：Verse API</a></p><label class="finish"><input type="checkbox" data-lesson="23"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson22">← 上一课</a><a href="#lesson24">下一课 →</a></div></article><article class="lesson" id="lesson24" data-search="综合项目：虚拟机器人自检 整合函数、类型、条件、日志和边界测试。 需求：模拟电量和温度，不接真实硬件。低电量先报警，过热其次，否则正常。将规则封装成纯逻辑函数，便于独立测试。真实机器人安全控制必须另有经过验证的安全机制。 using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+robot_check := class(creative_device):
+    Diagnose(Battery:int, Temp:int):string =
+        if (Battery &lt; 20):
+            &quot;LOW BATTERY&quot;
+        else if (Temp &gt;= 70):
+            &quot;OVERHEAT&quot;
+        else:
+            &quot;READY&quot;
+
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        Print(Diagnose(15, 40))
+        Print(Diagnose(80, 75))
+        Print(Diagnose(80, 40)) 三个输入分别触发低电量、过热、正常。规则的优先级由分支顺序决定。这个设备模拟诊断逻辑，而非传感器或物理控制器。 增加输入范围检查：电量小于0或大于100时返回 INVALID。 在 Diagnose 的最前面加入 if (Battery &lt; 0 or Battery &gt; 100): 返回 &quot;INVALID&quot;；原第一分支改为 else if。测试 -1、0、20、100、101。"><div class="eyebrow">LESSON 24 / 25</div><h2>综合项目：虚拟机器人自检</h2><p class="goal">学习目标：整合函数、类型、条件、日志和边界测试。</p><h3>先用人话理解</h3><p>需求：模拟电量和温度，不接真实硬件。低电量先报警，过热其次，否则正常。将规则封装成纯逻辑函数，便于独立测试。真实机器人安全控制必须另有经过验证的安全机制。</p><div class="codehead"><span>Verse · 教学示例</span><button class="copy" type="button">复制</button></div><pre><code>using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+robot_check := class(creative_device):
+    Diagnose(Battery:int, Temp:int):string =
+        if (Battery &lt; 20):
+            &quot;LOW BATTERY&quot;
+        else if (Temp &gt;= 70):
+            &quot;OVERHEAT&quot;
+        else:
+            &quot;READY&quot;
+
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        Print(Diagnose(15, 40))
+        Print(Diagnose(80, 75))
+        Print(Diagnose(80, 40))</code></pre><h3>读懂这段示例</h3><p>三个输入分别触发低电量、过热、正常。规则的优先级由分支顺序决定。这个设备模拟诊断逻辑，而非传感器或物理控制器。</p><div class="practice"><h3>动手练习</h3><p>增加输入范围检查：电量小于0或大于100时返回 INVALID。</p><details><summary>展开参考答案</summary><div class="answer">在 Diagnose 的最前面加入 if (Battery &lt; 0 or Battery &gt; 100): 返回 &quot;INVALID&quot;；原第一分支改为 else if。测试 -1、0、20、100、101。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/modify-and-run-your-first-verse-program-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：首次运行 Verse</a> · <a href="https://dev.epicgames.com/documentation/fortnite/debugging-and-troubleshooting-in-verse" target="_blank" rel="noopener">Epic：调试与排错</a> · <a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a></p><label class="finish"><input type="checkbox" data-lesson="24"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson23">← 上一课</a><a href="#lesson25">下一课 →</a></div></article><article class="lesson" id="lesson25" data-search="毕业项目与后续学习 能把需求拆成可验证任务，理解当前知识边界。 做一个虚拟维修工作台：按钮触发自检、数组记录零件、状态枚举描述结果、并发模拟多个检查与超时、日志报告结果，最后尝试 Scene Graph 可视化。先确保逻辑正确，再添加场景效果。 项目验收清单（非代码）
+1. 正常电量与温度 → READY
+2. 低电量 → LOW BATTERY
+3. 过热 → OVERHEAT
+4. 不存在零件 → 安全提示
+5. 检测超时 → TIMEOUT
+6. 重复启动 → 有明确处理策略 建议按顺序完成，每次只增加一种机制。使用 UEFN 官方编译器和日志验证；把输入、预期、实际、结果记录下来。再阅读 Book of Verse 中尚未发布的特性，标记为研究而非已可运行。 设计一个同时检查两个模拟传感器且可超时的方案。 用 sync 等两个传感器；在外层 race 中将该检测任务与 Sleep 超时分支竞争；明确报告是哪一分支完成。进一步研究取消、清理与失败处理。"><div class="eyebrow">LESSON 25 / 25</div><h2>毕业项目与后续学习</h2><p class="goal">学习目标：能把需求拆成可验证任务，理解当前知识边界。</p><h3>先用人话理解</h3><p>做一个虚拟维修工作台：按钮触发自检、数组记录零件、状态枚举描述结果、并发模拟多个检查与超时、日志报告结果，最后尝试 Scene Graph 可视化。先确保逻辑正确，再添加场景效果。</p><div class="codehead"><span>场景结构 / 伪代码</span><button class="copy" type="button">复制</button></div><pre><code>项目验收清单（非代码）
+1. 正常电量与温度 → READY
+2. 低电量 → LOW BATTERY
+3. 过热 → OVERHEAT
+4. 不存在零件 → 安全提示
+5. 检测超时 → TIMEOUT
+6. 重复启动 → 有明确处理策略</code></pre><h3>读懂这段示例</h3><p>建议按顺序完成，每次只增加一种机制。使用 UEFN 官方编译器和日志验证；把输入、预期、实际、结果记录下来。再阅读 Book of Verse 中尚未发布的特性，标记为研究而非已可运行。</p><div class="practice"><h3>动手练习</h3><p>设计一个同时检查两个模拟传感器且可超时的方案。</p><details><summary>展开参考答案</summary><div class="answer">用 sync 等两个传感器；在外层 race 中将该检测任务与 Sleep 超时分支竞争；明确报告是哪一分支完成。进一步研究取消、清理与失败处理。</div></details></div><p class="refs">延伸阅读：<a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a> · <a href="https://dev.epicgames.com/documentation/fortnite/structured-concurrency?lang=en-US" target="_blank" rel="noopener">Epic：结构化并发</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/scene-graph-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：Scene Graph</a></p><label class="finish"><input type="checkbox" data-lesson="25"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson24">← 上一课</a><a href="#resources">参考资料 →</a></div></article><section id="resources" class="lesson"><div class="eyebrow">REFERENCE</div><h2>参考资料与下一步</h2><p>官方资料用于语法和 API 核对；社区资源用于练习和补充讲解。涉及实验性内容时请核对当前版本的发布说明。</p><ul><li><a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse" target="_blank" rel="noopener">Epic：Verse 语言入口</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/learn-the-basics-of-writing-code-in-verse" target="_blank" rel="noopener">Epic：零基础编程课程</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/modify-and-run-your-first-verse-program-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：首次运行 Verse</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/onboarding-guide-to-programming-with-verse-in-unreal-editor-for-fortnite?lang=en-US" target="_blank" rel="noopener">Epic：学习指引</a></li><li><a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/basics-of-writing-code-9-failure-and-control-flow-in-verse?lang=en-US" target="_blank" rel="noopener">Epic：失败与流程控制</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/verse-glossary" target="_blank" rel="noopener">Epic：术语表</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/function-verse" target="_blank" rel="noopener">Epic：函数</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/decides" target="_blank" rel="noopener">Epic：decides</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/speculative-execution" target="_blank" rel="noopener">Epic：试探执行</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-code-style-guide-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：代码风格</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-api" target="_blank" rel="noopener">Epic：Verse API</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/debugging-and-troubleshooting-in-verse" target="_blank" rel="noopener">Epic：调试与排错</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/fortnite/using-persistable-data-in-verse" target="_blank" rel="noopener">Epic：持久化</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/time-flow?lang=en-US" target="_blank" rel="noopener">Epic：时间流</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/structured-concurrency?lang=en-US" target="_blank" rel="noopener">Epic：结构化并发</a></li><li><a href="https://dev.epicgames.com/documentation/en-us/fortnite/scene-graph-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：Scene Graph</a></li><li><a href="https://dev.epicgames.com/documentation/fortnite/creating-your-own-component-using-verse-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：自定义组件</a></li><li><a href="https://versetrainer.dev/learn" target="_blank" rel="noopener">VerseTrainer</a></li><li><a href="https://verseisland.com/learn" target="_blank" rel="noopener">Verse Island</a></li><li><a href="https://magnusenebakk-epic.github.io/learn-verse/" target="_blank" rel="noopener">Learn Verse</a></li><li><a href="https://github.com/verselang/book" target="_blank" rel="noopener">Book of Verse 源码</a></li></ul><h3>英文术语速查</h3><p>Expression 表达式；Constant 常量；Variable 变量；Type 类型；Function 函数；Parameter 参数；Return value 返回值；Failure context 失败上下文；Effect 效果；Concurrency 并发；Entity 实体；Component 组件；Prefab 预制体；Persistence 持久化；Debugging 调试。</p><h3>下一版深化方向</h3><p>逐章补充完整可编译项目、泛型与类型约束、效果系统的边界情况、事件生命周期、持久化迁移、空间数学与 Scene Graph 的真实组件练习，并以实际 UEFN 版本为基准记录编译验证。</p><h3>发布为公开网站</h3><p>在 GitHub 新建公开仓库（例如 verse-cn），将此文件重命名为 index.html 并上传至 main 分支；在 Settings → Pages 中选择 Deploy from a branch、main 和 /(root)。保存后等待 GitHub 显示实际站点地址。之后替换同名文件即可更新原网址。本地进度保存在当前浏览器，不跨设备同步。</p></section><footer>原创中文学习手册 · v0.1 · 非 Epic 官方教材 · 资料核查日期 2026-11-29</footer></main><script>
+const checks=[...document.querySelectorAll('[data-lesson]')];let state={};try{state=JSON.parse(localStorage.getItem('verse-cn-v1-progress')||'{}')||{}}catch(e){}function update(){let n=0;checks.forEach(c=>{c.checked=!!state[c.dataset.lesson];if(c.checked)n++;document.querySelector('a[href="#lesson'+c.dataset.lesson+'"].navlink')?.classList.toggle('done',c.checked)});document.getElementById('count').textContent=n+' / '+checks.length+' 已完成';document.getElementById('progress').value=n;try{localStorage.setItem('verse-cn-v1-progress',JSON.stringify(state))}catch(e){}}checks.forEach(c=>c.addEventListener('change',()=>{state[c.dataset.lesson]=c.checked;update()}));update();document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase().trim();let n=0;document.querySelectorAll('article.lesson').forEach(a=>{let hit=!q||a.dataset.search.toLowerCase().includes(q);a.classList.toggle('hidden',!hit);document.querySelector('a[href="#'+a.id+'"].navlink').classList.toggle('hidden',!hit);if(hit)n++});document.getElementById('matches').textContent=q?'找到 '+n+' 课（清空搜索恢复全文）':''});document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{let code=b.parentElement.nextElementSibling.innerText;try{await navigator.clipboard.writeText(code);b.textContent='已复制'}catch(e){let r=document.createRange();r.selectNodeContents(b.parentElement.nextElementSibling);let s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='已选中，请复制'}}));</script></body></html>
