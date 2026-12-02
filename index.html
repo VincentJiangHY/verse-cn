@@ -1314,7 +1314,26 @@ robot_check := class(creative_device):
     OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
         Print(Diagnose(15, 40))
         Print(Diagnose(80, 75))
-        Print(Diagnose(80, 40))</code></pre><h3>读懂这段示例</h3><p>三个输入分别触发低电量、过热、正常。规则的优先级由分支顺序决定。这个设备模拟诊断逻辑，而非传感器或物理控制器。</p><div class="practice"><h3>动手练习</h3><p>增加输入范围检查：电量小于0或大于100时返回 INVALID。</p><details><summary>展开参考答案</summary><div class="answer">在 Diagnose 的最前面加入 if (Battery &lt; 0 or Battery &gt; 100): 返回 &quot;INVALID&quot;；原第一分支改为 else if。测试 -1、0、20、100、101。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/modify-and-run-your-first-verse-program-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：首次运行 Verse</a> · <a href="https://dev.epicgames.com/documentation/fortnite/debugging-and-troubleshooting-in-verse" target="_blank" rel="noopener">Epic：调试与排错</a> · <a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a></p><label class="finish"><input type="checkbox" data-lesson="24"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson23">← 上一课</a><a href="#lesson25">下一课 →</a></div></article><article class="lesson" id="lesson25" data-search="毕业项目与后续学习 能把需求拆成可验证任务，理解当前知识边界。 做一个虚拟维修工作台：按钮触发自检、数组记录零件、状态枚举描述结果、并发模拟多个检查与超时、日志报告结果，最后尝试 Scene Graph 可视化。先确保逻辑正确，再添加场景效果。 项目验收清单（非代码）
+        Print(Diagnose(80, 40))</code></pre><h3>读懂这段示例</h3><p>三个输入分别触发低电量、过热、正常。规则的优先级由分支顺序决定。这个设备模拟诊断逻辑，而非传感器或物理控制器。</p><div class="practice"><h3>动手练习</h3><p>增加输入范围检查：电量小于0或大于100时返回 INVALID。</p><details><summary>展开参考答案</summary><div class="answer">在 Diagnose 的最前面加入 if (Battery &lt; 0 or Battery &gt; 100): 返回 &quot;INVALID&quot;；原第一分支改为 else if。测试 -1、0、20、100、101。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/fortnite/modify-and-run-your-first-verse-program-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：首次运行 Verse</a> · <a href="https://dev.epicgames.com/documentation/fortnite/debugging-and-troubleshooting-in-verse" target="_blank" rel="noopener">Epic：调试与排错</a> · <a href="https://verselang.github.io/book/" target="_blank" rel="noopener">Book of Verse：语言参考（开发分支）</a></p><h3 id="lesson24-boundary-contract">24.1 游戏解谜终端：从规则到边界测试</h3><p class="goal">目标：独立编写规则优先级、设计边界输入并用日志核对结果。先修：<a href="#lesson20">调试与测试</a>、<a href="#lesson24">诊断规则</a>。</p><p>想象科幻探索游戏里的一扇门，玩家需要让虚构机器人恢复供电才能打开它。策划规定电量必须在0到100之间；低于20不能启动；电量足够但温度达到70也不能启动。这里的数值是游戏规则，不是现实硬件安全阈值。程序员首先要把规则变成可以验证的输入与输出，而不是直接操作门的动画。</p><p>规则优先级是一份契约（contract）：无效输入优先于低电量，低电量优先于过热。两个问题同时发生时，只返回最优先的状态。如果策划希望同时显示两种警告，就需要修改返回数据结构，而不是偷偷改变分支顺序。</p><div class="codehead"><span>Verse · UEFN 完整设备示例（未编译实测）</span><button class="copy" type="button">复制</button></div><pre><code>using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+puzzle_check := class(creative_device):
+    Diagnose(Battery:int, Temp:int):string =
+        if (Battery &lt; 0 or Battery &gt; 100):
+            "INVALID"
+        else if (Battery &lt; 20):
+            "LOW BATTERY"
+        else if (Temp &gt;= 70):
+            "OVERHEAT"
+        else:
+            "READY"
+
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        for (Battery : array{-1, 0, 19, 20, 100, 101}):
+            Result := Diagnose(Battery, 40)
+            Print("{Battery}: {Result}")
+        Print(Diagnose(19, 75))
+        Print(Diagnose(20, 70))</code></pre><p>运行前提：在 UEFN 创建名为 puzzle_check 的 Verse 设备文件，保存、编译，将设备放入关卡并启动会话。此例只使用日志，不需要绑定门或其他设备。设备基类和启动回调属于 UEFN API；条件、数组、函数与 for 属于语言知识。</p><h4>逐步读懂代码</h4><p>两个 using 引入设备与模拟环境。class 定义设备类型。Diagnose 接收两个整数，冒号后的 string 表示结果类型。第一条 if 检查输入是否合法，or 表示两个条件任一成功即可；后续 else if 仅在前面的条件失败后尝试。每个分支末尾的字符串就是该分支的结果。OnBegin 是游戏启动入口；for 从数组依次取出电量，冒号左边的 Battery 是当前元素的名字，右边是待遍历数组。Result 保存本次诊断结果，Print 中的大括号把数值和结果插入日志文本。最后两次调用专门验证优先级和温度边界。</p><table><thead><tr><th>输入（电量，温度）</th><th>预期结果</th></tr></thead><tbody><tr><td>-1，40</td><td>INVALID</td></tr><tr><td>0，40 / 19，40</td><td>LOW BATTERY</td></tr><tr><td>20，40 / 100，40</td><td>READY</td></tr><tr><td>101，40</td><td>INVALID</td></tr><tr><td>19，75</td><td>LOW BATTERY</td></tr><tr><td>20，70</td><td>OVERHEAT</td></tr></tbody></table><p>边界测试（boundary testing）不是随意挑数字，而是针对规则发生变化的位置挑选相邻输入。例如19与20能识别把小于误写成小于等于的问题。温度69与70同理。日志中的引擎前缀和时间戳不属于上述预期结果。</p><h4>常见错误与修复</h4><p>若把无效输入检查放在低电量之后，-1 会被误认为低电量。若把多个独立 if 当成互斥分支，可能同时执行多个动作。若只测试80和40，无法发现阈值错误。先验证纯规则，再接入场景设备；不要把打印日志当作门已经打开的证据。</p><div class="practice"><p>练习一（预测）：电量20、温度69是什么结果？练习二（修改）：将低电量阈值改为30，补充两个相邻测试。练习三（设计）：如果温度为负数也应判为无效，应改哪里？练习四（排错）：将过热判断提前后，19、75会输出什么？</p><details><summary>展开答案与解析</summary><div class="answer"><p>一：READY。二：修改低电量条件为 Battery &lt; 30，测试29与30，温度固定40，分别预期 LOW BATTERY 和 READY。三：在首个无效条件中加入 or Temp &lt; 0；这是新增游戏规则，不是语言限制。四：OVERHEAT，说明分支顺序改变了契约。验收：能不看答案预测全部边界结果，独立修改阈值，并解释为何不应先连接门的动画。</p></div></details></div><p class="refs">核查日期：2026-12-03（北京时间）。适用：公开 UEFN Verse 文档，具体安装版本及编译结果待实测。<a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-glossary">Epic：Verse 术语表</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/debugging-and-troubleshooting-in-verse">Epic：调试与排错</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/editable-properties-in-verse">Epic：数组遍历示例</a>。UE6 原生设备接口未核实。</p><p class="refs">2026-12-03 · V0.34：新增24.1游戏解谜规则与边界测试实验，四道分级练习；课程ID不变，未编译实测。</p><label class="finish"><input type="checkbox" data-lesson="24"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson23">← 上一课</a><a href="#lesson25">下一课 →</a></div></article><article class="lesson" id="lesson25" data-search="毕业项目与后续学习 能把需求拆成可验证任务，理解当前知识边界。 做一个虚拟维修工作台：按钮触发自检、数组记录零件、状态枚举描述结果、并发模拟多个检查与超时、日志报告结果，最后尝试 Scene Graph 可视化。先确保逻辑正确，再添加场景效果。 项目验收清单（非代码）
 1. 正常电量与温度 → READY
 2. 低电量 → LOW BATTERY
 3. 过热 → OVERHEAT
@@ -1637,7 +1656,7 @@ const checks=[...document.querySelectorAll('[data-lesson]')];let state={};try{st
   const strong=fixed.querySelector("strong"),sub=fixed.querySelector(".sub");
   if(!search||!jump||!count||!progress||!total||!tools||!home||!strong||!sub)return;
   aside.classList.add("sidebar-tabbed");
-  const brand=document.createElement("div");brand.className="sidebar-brand";strong.textContent="Verse 编程宝典";sub.textContent="V0.33";brand.append(strong,sub);fixed.prepend(brand);
+  const brand=document.createElement("div");brand.className="sidebar-brand";strong.textContent="Verse 编程宝典";sub.textContent="V0.34";brand.append(strong,sub);fixed.prepend(brand);
   const tabs=document.createElement("div");tabs.className="sidebar-tabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","阅读工具");
   function tab(id,label,panel){const b=document.createElement("button");b.type="button";b.id=id;b.setAttribute("role","tab");b.setAttribute("aria-controls",panel);b.textContent=label;tabs.append(b);return b;}
   const tocTab=tab("toc-tab","目录索引","toc-panel"),searchTab=tab("search-tab","搜索","search-panel"),bookmarkTab=tab("bookmark-tab","书签","bookmark-panel");
