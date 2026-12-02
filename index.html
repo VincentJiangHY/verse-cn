@@ -1192,7 +1192,67 @@ lamp_probe_component := class&lt;final_super&gt;(component):
 父对象移动 → 子对象的世界位置随之变化 先在编辑器内移动父实体并观察子实体。再使用当前版本的 transform / spatial math API 实现读取位置。 如果摄像头局部位置不变，底座移动后其世界位置一定不变吗？ 不一定；通常会随父实体变换而改变。"><div class="eyebrow">LESSON 23 / 25</div><h2>三维位置、旋转与仿真</h2><p class="goal">学习目标：理解坐标、变换、局部与全局空间。</p><h3>先用人话理解</h3><p>位置是对象在哪里，旋转是面向哪里，缩放是大小。局部坐标相对于父对象，全局坐标相对于世界。移动父实体时，子实体可能随之移动。Scene Graph 与其他 Unreal API 的坐标约定、单位和类型可能不同，不能凭经验直接混用。</p><div class="codehead"><span>场景结构 / 伪代码</span><button class="copy" type="button">复制</button></div><pre><code>概念练习（非代码）
 世界坐标：机器人底座
 局部坐标：摄像头相对于底座的偏移
-父对象移动 → 子对象的世界位置随之变化</code></pre><h3>读懂这段示例</h3><p>先在编辑器内移动父实体并观察子实体。再使用当前版本的 transform / spatial math API 实现读取位置。</p><div class="practice"><h3>动手练习</h3><p>如果摄像头局部位置不变，底座移动后其世界位置一定不变吗？</p><details><summary>展开参考答案</summary><div class="answer">不一定；通常会随父实体变换而改变。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/en-us/fortnite/scene-graph-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：Scene Graph</a> · <a href="https://dev.epicgames.com/documentation/fortnite/creating-your-own-component-using-verse-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：自定义组件</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-api" target="_blank" rel="noopener">Epic：Verse API</a></p><label class="finish"><input type="checkbox" data-lesson="23"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson22">← 上一课</a><a href="#lesson24">下一课 →</a></div></article><article class="lesson" id="lesson24" data-search="综合项目：虚拟机器人自检 整合函数、类型、条件、日志和边界测试。 需求：模拟电量和温度，不接真实硬件。低电量先报警，过热其次，否则正常。将规则封装成纯逻辑函数，便于独立测试。真实机器人安全控制必须另有经过验证的安全机制。 using { /Fortnite.com/Devices }
+父对象移动 → 子对象的世界位置随之变化</code></pre><h3>读懂这段示例</h3><p>先在编辑器内移动父实体并观察子实体。再使用当前版本的 transform / spatial math API 实现读取位置。</p><div class="practice"><h3>动手练习</h3><p>如果摄像头局部位置不变，底座移动后其世界位置一定不变吗？</p><details><summary>展开参考答案</summary><div class="answer">不一定；通常会随父实体变换而改变。</div></details></div><p class="refs">延伸阅读：<a href="https://dev.epicgames.com/documentation/en-us/fortnite/scene-graph-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：Scene Graph</a> · <a href="https://dev.epicgames.com/documentation/fortnite/creating-your-own-component-using-verse-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Epic：自定义组件</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/verse-api" target="_blank" rel="noopener">Epic：Verse API</a></p>
+<h3 id="l23-1">23.1 三根轴：先说清楚方向</h3>
+<p class="goal">学完本节，你能读懂三维坐标，判断物件的移动方向，并识别旧版 XYZ 示例与新版 LUF 示例之间的差异。先修：<a href="#lesson22">实体与组件</a>、函数、结构体。</p>
+<p>想象科幻游戏中的货运平台。你站在平台入口，向左走、向上跳、向前走是三个独立方向。坐标就是用三个数字描述这三个方向上的距离。负数表示相反方向，零表示在该轴上没有偏移。坐标必须附带参照系，否则“向前100”并没有唯一含义。</p>
+<p>UEFN 从36.00起在编辑器及 /Verse.org 的空间变换中采用 LUF（Left、Up、Forward），而旧的 UnrealEngine.com 和 Fortnite.com 空间变换仍使用 XYZ。对应同一个空间向量，Left = -Y，Up = Z，Forward = X。注意这只是向量分量映射，旋转不能简单照搬这三个数。</p>
+<figure id="fig23-luf"><svg viewBox="0 0 560 220" role="img" aria-label="LUF 三轴示意，左红、上绿、前蓝" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="558" height="218" rx="12" fill="#eef4fa"/><g stroke-width="5" stroke-linecap="round"><path d="M280 145 L90 145" stroke="#c83c48"/><path d="M280 145 L280 30" stroke="#16834a"/><path d="M280 145 L430 65" stroke="#2869bd"/></g><g fill="#c83c48"><path d="M80 145 L100 134 L100 156Z"/><text x="35" y="175" font-size="16">Left / 左</text></g><g fill="#16834a"><path d="M280 20 L269 40 L291 40Z"/><text x="294" y="35" font-size="16">Up / 上</text></g><g fill="#2869bd"><path d="M440 60 L417 60 L428 80Z"/><text x="390" y="48" font-size="16">Forward / 前</text></g><circle cx="280" cy="145" r="7" fill="#263849"/><text x="292" y="175" fill="#263849" font-size="16">原点 (0,0,0)</text></svg><figcaption>图23-1：LUF 坐标轴原创示意（非编辑器截图）。颜色对应当前 UEFN 轴向显示。</figcaption></figure>
+<p>例如旧 XYZ 向量 (300, -40, 80) 表示前300、左40、上80；转换后按 LUF 顺序写成 (40,80,300)。如果忘记 Y 的负号，物件就会出现在预期位置的另一侧。混用两个空间数学模块时，应检查完整类型路径及官方转换函数，而不是仅凭同名 vector3 判断兼容。</p>
+<h3 id="l23-2">23.2 位置、方向与大小不是一回事</h3>
+<p>一个游戏门可以在原地转动，也可以保持朝向平移，还可以改变尺寸。transform 将这三种信息放在同一个值里：Translation 是平移，Rotation 是旋转，Scale 是缩放。transform_component 则是实体上负责保存空间关系的组件；它不是 transform 值本身。</p>
+<p>单位变换（identity transform）表示不改变位置、朝向或大小：平移为零、旋转为单位旋转、缩放各轴为1。缩放为0不是单位变换，而会使相应轴上的尺寸坍缩。局部坐标的原点也不一定是世界原点。</p>
+<h3 id="l23-3">23.3 父子层级与局部空间</h3>
+<p>假设升降台在世界高度200，台上的道具相对平台高30，且两者没有旋转或缩放。道具的世界高度为230。平台升至500时，道具局部高度仍是30，世界高度却变成530。这就是局部坐标适合表达附属物件的原因。</p>
+<table><thead><tr><th>状态</th><th>平台世界高度</th><th>道具局部高度</th><th>道具世界高度</th></tr></thead><tbody><tr><td>起点</td><td>200</td><td>30</td><td>230</td></tr><tr><td>上升后</td><td>500</td><td>30</td><td>530</td></tr></tbody></table>
+<p>上表仅适用于无旋转、单位缩放的情形。若平台旋转，局部偏移也要随之改变方向；若平台缩放，偏移长度也可能变化。因此一般情况需要组合变换，而非简单把坐标相加。组件的 Origin 可另行指定参照对象，此时不能仅从 Outliner 的父子关系推断空间依赖。</p>
+<h3 id="l23-4">23.4 完整实验：读懂空间数学</h3>
+<p>环境：当前支持 /Verse.org/SpatialMath 的 UEFN；创建 Verse Device 文件，构建并将设备放入关卡后启动会话。以下原创示例只计算数据，不改变场景；未编译实测。</p>
+<div class="codehead"><span>Verse · 空间数学实验（未编译实测）</span><button class="copy" type="button">复制</button></div><pre><code>using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+space_math_lab := class(creative_device):
+    OnBegin&lt;override&gt;()&lt;suspends&gt;:void =
+        Offset := vector3{Forward := 120.0}
+        Turn := MakeRotationFromEulerDegrees(0.0, 90.0, 0.0)
+        Result := Offset * Turn
+        Print("Left={Result.Left}")
+        Print("Forward={Result.Forward}")</code></pre>
+<p>第一行提供设备类，第二行提供模拟环境，第三行提供 LUF 数学类型和函数。Offset 表示沿前方的偏移，未指定的分量默认为零。Turn 构造绕 Up 轴的90度旋转；乘法右侧是旋转值，左侧是待旋转的向量。Result 是新的计算结果，不会自动移动任何实体。最后两行通过字符串插值显示分量。</p>
+<p>预期 Left 约120、Forward 约0。浮点运算可能留下极小残差，不应要求结果文本精确等于零。把角度改为0，预期 Forward 约120、Left 约0；改为180，预期 Forward 约-120。若出现类型歧义，检查是否同时导入旧 SpatialMath 模块。</p>
+<h3 id="l23-5">23.5 完整实验：让场景实体改变位置</h3>
+<p>这次使用第22章的 Scene Graph 自定义组件模板，而不是普通 creative_device。保留当前模板的必要导入和限定符；以下按现行官方 Scene Graph 空间变换接口编写，未编译实测。请只挂在专门用于实验的可见实体上，不要挂在整个关卡的根实体。</p>
+<div class="codehead"><span>Verse · 实体变换组件（未编译实测）</span><button class="copy" type="button">复制</button></div><pre><code>using { /Verse.org }
+using { /Verse.org/Native }
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+lift_position_lab := class&lt;final_super&gt;(component):
+    OnSimulate&lt;override&gt;()&lt;suspends&gt;:void =
+        Before := Entity.GetLocalTransform()
+        Print("Before={Before.Translation.Up}")
+        Target := transform:
+            Translation := vector3{Up := 250.0}
+            Rotation := Before.Rotation
+            Scale := Before.Scale
+        Entity.SetLocalTransform(Target)
+        After := Entity.GetLocalTransform()
+        Print("After={After.Translation.Up}")</code></pre>
+<p>Before 读取所属实体的局部变换。Target 构造一个新值，保留原旋转和缩放，但将局部位置设为左0、上250、前0。SetLocalTransform 将该值应用于实体；After 再次读取以确认结果。注意这不是在原高度上增加250，也不是平滑动画，而是设置目标位置。</p>
+<p>操作：创建有可见网格的实验实体，构建 Verse，将组件挂载，启动模拟并查看日志。预期 After 的 Up 为250；Before 取决于初始配置。若父实体移动或 Origin 被指定，世界高度不一定为250。若构建器提示 SceneGraph 路径不存在，以项目模板及生成的 digest 为准，不混用不同版本的模块路径。</p>
+<p>工程边界：代码创建的空实体不一定自带 transform_component。官方推荐的设置变换方法可以在需要时补建组件。读取局部变换得到单位变换也不代表组件一定存在；若业务必须确认组件存在，应另行检查 GetComponent。读取全局变换时还应考虑祖先的空间关系。</p>
+<h3 id="l23-6">23.6 关卡实战：升降台的空间契约</h3>
+<p>设计一座连接两层的升降台。平台拥有移动职责，装饰灯和货箱作为附属物件，关卡控制器只发出目标楼层指令。先在编辑器中建立父子结构并手动改变平台位置，观察附属物件是否保持相对位置；再用日志验证局部与世界高度。不要把这个瞬移实验当成完整可乘坐的物理升降台：碰撞、玩家承载、插值动画、多人同步与安全停止均需要单独设计和验证。</p>
+<div class="practice"><h4>练习一：预测方向</h4><p>旧 XYZ 向量 (50,20,-10) 转换成 LUF 是什么？</p><details><summary>答案与解析</summary><div class="answer">(-20,-10,50)。正 Y 对应右方，所以 Left 为负；Z 对应 Up，X 对应 Forward。</div></details></div>
+<div class="practice"><h4>练习二：局部与全局</h4><p>平台世界高度100，灯局部高度40，平台升高200。假设没有旋转和缩放，灯的局部及世界高度是多少？</p><details><summary>答案与解析</summary><div class="answer">局部40，世界340。父对象移动不必改变子对象的局部数据。</div></details></div>
+<div class="practice"><h4>练习三：修改代码</h4><p>如何让实验实体保留原有左右、前后坐标，只改变局部高度？</p><details><summary>答案与解析</summary><div class="answer">构造 Translation 时显式保留 Left := Before.Translation.Left 和 Forward := Before.Translation.Forward，并设置 Up := 250.0。原例省略这两个分量，因此会将它们归零。</div></details></div>
+<div class="practice"><h4>练习四：排错与设计</h4><p>日志显示局部高度250，但物件在世界中的高度为750。是否必然是程序错误？</p><details><summary>答案与解析</summary><div class="answer">不是。若参照对象世界高度500且没有旋转或缩放，这正是预期结果。先检查 Origin、父级变换和 GetGlobalTransform 的结果，再判断是否需要改用 SetGlobalTransform。</div></details></div>
+<p class="goal">过关标准：能独立转换 XYZ 与 LUF 向量；能解释单位变换及局部/全局区别；能预测两个实验的输出并记录实际差异；能说明瞬移与完整升降台玩法之间的工程缺口。</p>
+<p class="refs">核查日期：2026-12-02。适用范围：UEFN 36.00 起的 LUF 约定及当前 Scene Graph 文档，非已验证的 UE6 原生接口。<a href="https://dev.epicgames.com/documentation/fortnite/leftupforward-coordinate-system-in-unreal-editor-for-fortnite">Epic LUF 坐标系统</a> · <a href="https://dev.epicgames.com/documentation/en-us/fortnite/transforms-in-scene-graph-in-unreal-editor-for-fortnite">Epic Scene Graph 变换</a> · <a href="https://verselang.github.io/book/">Book of Verse（开发主分支资料，不作为已发布 API 的保证）</a>。待补：场景事件、碰撞查询、动态预制体、动画及多人移动验收。</p>
+<p class="refs">2026-12-02 · V0.32 更新：第23章新增六节空间数学与游戏场景教学、两个未编译示例、四道练习及原创坐标图；保留原课程 ID 23。</p>
+<label class="finish"><input type="checkbox" data-lesson="23"> 我已理解并完成本课练习</label><div class="nextprev"><a href="#lesson22">← 上一课</a><a href="#lesson24">下一课 →</a></div></article><article class="lesson" id="lesson24" data-search="综合项目：虚拟机器人自检 整合函数、类型、条件、日志和边界测试。 需求：模拟电量和温度，不接真实硬件。低电量先报警，过热其次，否则正常。将规则封装成纯逻辑函数，便于独立测试。真实机器人安全控制必须另有经过验证的安全机制。 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
 robot_check := class(creative_device):
@@ -1545,7 +1605,7 @@ const checks=[...document.querySelectorAll('[data-lesson]')];let state={};try{st
   const strong=fixed.querySelector("strong"),sub=fixed.querySelector(".sub");
   if(!search||!jump||!count||!progress||!total||!tools||!home||!strong||!sub)return;
   aside.classList.add("sidebar-tabbed");
-  const brand=document.createElement("div");brand.className="sidebar-brand";strong.textContent="Verse 编程宝典";sub.textContent="V0.31";brand.append(strong,sub);fixed.prepend(brand);
+  const brand=document.createElement("div");brand.className="sidebar-brand";strong.textContent="Verse 编程宝典";sub.textContent="V0.32";brand.append(strong,sub);fixed.prepend(brand);
   const tabs=document.createElement("div");tabs.className="sidebar-tabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","阅读工具");
   function tab(id,label,panel){const b=document.createElement("button");b.type="button";b.id=id;b.setAttribute("role","tab");b.setAttribute("aria-controls",panel);b.textContent=label;tabs.append(b);return b;}
   const tocTab=tab("toc-tab","目录索引","toc-panel"),searchTab=tab("search-tab","搜索","search-panel"),bookmarkTab=tab("bookmark-tab","书签","bookmark-panel");
