@@ -1856,6 +1856,57 @@ alarm_lifetime_probe := class(component):
 <p>常见错误：去掉 Sleep 可能造成不让出执行机会的循环；把周期任务放进立即执行的回调会遇到异步上下文限制；另用 spawn 启动独立任务时，不能仅凭 OnSimulate 的取消保证它也停止。若引入订阅，应记录返回的取消句柄，并在对应退出阶段清理。日志已经输出的内容不会因为取消而消失。</p>
 <div class="practice"><h4>练习：预测与修改</h4><p>把等待改为2秒，运行约5秒后结束模拟。是否必须恰好出现三条心跳？结束后是否应该继续出现本轮任务的心跳？</p><details><summary>答案与解析</summary><div class="answer">不保证精确三条，调度和停止时刻会影响次数；本轮 OnSimulate 被取消后不应再继续输出。若仍有心跳，检查是否存在其他组件实例或独立启动的任务。</div></details></div>
 <div class="practice"><h4>独立排错挑战</h4><p>两轮模拟之间发现同一事件触发两次回调。写出检查顺序，并说明如何证明修复有效。</p><details><summary>答案与解析</summary><div class="answer">先确认实体实例数，再检查每轮订阅次数、取消句柄保存位置和结束回调是否执行。连续运行两轮，每轮触发一次事件并记录组件标识和回调次数；每个预期订阅者只响应一次才通过。</div></details></div>
+
+<section class="expanded" id="lesson22-44">
+<h3>22.1 先看清版本状态：Scene Graph 不是一个永远不变的 API</h3>
+<p>本节以 <b>2026 年 12 月 10 日</b>可查到的 Epic 官方资料为准。Scene Graph 是 UEFN 中以 Entity（实体）和 Component（组件）组织场景对象的系统；Epic 当前入门页仍将它标注为 <b>Beta</b>，并提醒发布项目时谨慎。它不是“UE5 所有 Actor 已经被替换”，也不能据此推断通用 Unreal Engine 项目或未来 UE6 的接口完全相同。</p>
+<p>要把“Scene Graph 基础工作流”和“实验性扩展”分开。实体层级、组件组合、Prefab 复用以及 Verse 自定义组件有官方操作文档；Scene Graph Input、Navigation、Perception 等扩展功能则在相应发布说明中带有 Experimental 标记。实验性不等于不能学习，而是不能把它当作稳定、可发布、跨版本不变的生产依赖。</p>
+<div class="note"><b>版本提醒：</b>UEFN 44.00 发布于 2026-12-05。以下特别列出 44.00 的迁移变化。其他版本项目应以项目生成的 Verse digest、当前官方文档和编译器诊断为准。</div>
+<h3>22.2 一个实体应该怎样拆分职责？</h3>
+<p>想象维修站里一台可互动的扫描终端。不要把“外观、位置、交互、扫描逻辑、声音”混成一个无法拆开的整体：</p>
+<ul><li><b>Entity（实体）</b>：容器，可拥有组件或子实体；实体本身不自动意味着可见或可交互。</li><li><b>Transform Component（变换组件）</b>：描述位置、旋转和缩放。默认实体具有 Transform Component；但通过 Verse 构造 Entity 时，不会自动替你创建 Transform Component。</li><li><b>Mesh Component（网格组件）</b>：让实体具有可见网格。</li><li><b>交互、声音、特效组件</b>：分别负责接收交互、播放声音或呈现效果，具体可用类型以当前项目 API 为准。</li><li><b>自定义 Verse Component</b>：承载业务规则，例如检查是否已扫描、更新状态并通知表现层。</li></ul>
+<p>组件化的价值不是“组件越多越好”，而是让每个部分有清晰责任。替换终端模型，不应该迫使你重写扫描规则；调整音效，也不应该改变扫描是否成功的判断。</p>
+<h3>22.3 Component 生命周期：不要把设备的 OnBegin 套过来</h3>
+<p>Verse-authored component（Verse 编写的组件）有自己的生命周期阶段：<code>Initialized</code>、<code>AddedToScene</code>、<code>BeginSimulation</code>；结束时经过 <code>EndSimulation</code>、<code>RemovingFromScene</code>、<code>Uninitializing</code>。它们与 Verse Device 的生命周期不是同一套机制。</p>
+<p>Epic 特别说明：组件逻辑可能在编辑模式和游戏模式中运行；如果只希望某段逻辑在游戏开始后运行，可以由 Verse device 的 <code>OnBegin()</code> 启动相应 prefab/游戏流程，而不是假设组件初始化就等于“玩家已经开始游戏”。组件的 <code>OnSimulate()</code> 可以挂起，并且当组件被释放或游戏结束时，其挂起会被自动取消。</p>
+<p>设计时先回答：组件何时创建？何时加入场景？何时开始模拟？结束或移除时需要清理什么？把“初始化数据”和“开始游戏行为”分开，能减少编辑器预览阶段意外触发玩法逻辑的问题。</p>
+<h3>22.4 44.00 迁移重点一：组件属于创建它的实体</h3>
+<p>UEFN 44.00 发布说明明确指出：组件属于创建它的 Entity。把组件添加到另一个实体，或把已有组件从一个实体搬到另一个实体，并不是受支持的工作流；44.00 开始会记录错误，未来版本将阻止这种操作。</p>
+<p>正确关系是“以目标实体为 owner 创建组件，再把组件添加回同一个实体”。错误关系则是“用实体 A 创建组件，却调用实体 B 的 <code>AddComponents()</code> 把它挂到 B 上”。不要把组件当作可以随意搬家的独立物件。若另一个实体也需要相同能力，应为它创建新的组件实例。</p>
+<div class="codehead"><span>Verse · 所有权结构示意（非完整可编译程序）</span><button class="copy" type="button">复制</button></div>
+<pre><code># 正确：组件由 MyEntity 创建，也加回 MyEntity
+set MyComponent = my_component{Entity := MyEntity}
+MyEntity.AddComponents(array{MyComponent})
+
+# 不支持：组件属于 MyEntity，却添加到 AnotherEntity
+set MyComponent = my_component{Entity := MyEntity}
+AnotherEntity.AddComponents(array{MyComponent})</code></pre>
+<p>这段代码用于解释所有权约束，依赖项目中真实存在的组件和实体定义，不能脱离模板直接运行。实际改造时，检查创建组件时传入的 <code>Entity</code> 与调用 <code>AddComponents()</code> 的目标是否一致。</p>
+<h3>22.5 44.00 迁移重点二：Skeletal Mesh 与资产标识变化</h3>
+<p>44.00 允许 Scene Graph 项目把 Skeletal Mesh（骨骼网格）作为 Mesh Component 使用，而不必开启旧的 Scene Graph Animation 实验功能。但仅启用“Use Skeletal Meshes as Mesh Components”不代表动画系统已经可用：若没有启用 Scene Graph Animation，骨骼网格组件显示的是参考姿势（Reference Pose），不会因此自动播放动画。</p>
+<p>44.00 新项目默认启用该设置；旧项目可以选择加入。官方说明一旦启用便不能关闭，已有项目和已发布岛屿不会自动改变。资产生成的 Verse 标识也有区分：网格组件类使用原资产名，例如 <code>SK_MySkeletalMesh</code>；资产本身则使用 <code>SK_MySkeletalMesh_asset</code>。旧代码把原名当作资产传给 <code>SetMesh()</code> 时，可能出现类型错误。</p>
+<div class="codehead"><span>Verse · 44.00 名称迁移示例（官方发布说明）</span><button class="copy" type="button">复制</button></div>
+<pre><code># 旧写法
+BeforeProp.SetMesh(SK_MySkeletalMesh)
+
+# 新设置下，资产引用改用 _asset
+AfterProp.SetMesh(SK_MySkeletalMesh_asset)</code></pre>
+<p>不要机械地给所有名字加 <code>_asset</code>。只有项目启用了该设置、且引用的是对应 Skeletal Mesh 资产时，才按新生成的 <code>Assets.digest.verse</code> 标识调整。应查看当前项目 digest，确认参数要求的是组件类还是资产类型。官方指出，漏改可能出现 Script error 3509。</p>
+<h3>22.6 实验性功能：Scene Graph Input 与 Navigation</h3>
+<p>44.00 加入实验性的 Scene Graph Input：实体可以订阅玩家输入，组件通过 <code>OnReceive</code> 接收事件，并按优先级传递；订阅者可以消费输入，使较低优先级的订阅者不再收到该事件。官方示例包括暂停菜单、弹窗和快捷轮盘。但功能文档明确标注 Experimental，并说明目前不能发布使用该功能的岛屿。因此它适合用来理解输入路由，不应成为可发布项目的必要依赖。</p>
+<p>44.00 还加入实验性的 Scene Graph Navigation API，用于根据场景中的实体和世界位置查找可行走路径。<code>FindPath</code> 返回路径数据，不会替你移动实体；返回路径是当时场景状态的快照，不会因之后世界变化自动更新。它适合研究寻路结果如何驱动实体行为，但仍须保留实验性标签。</p>
+<p>请记住三层边界：<b>Verse 语言能力</b>（类型、函数、失败、并发）不因某个 Scene Graph API 变成语言语法；<b>UEFN Scene Graph API</b> 是具体平台提供的场景能力；<b>实验性功能</b> 的发布资格和兼容性需要单独核实。</p>
+<h3>22.7 本节实训：为扫描终端做一次设计审查</h3>
+<ol><li>画出根实体、外观子实体、交互子实体的层级，标注每个实体实际拥有的组件。</li><li>为扫描逻辑指定唯一 owner，解释为什么组件实例不能先属于 A 再移动到 B。</li><li>列出组件在编辑、加入场景、开始模拟、结束模拟和移除时分别应该做什么。</li><li>检查项目是否启用 Skeletal Mesh as Mesh Components。若启用，打开生成的 <code>Assets.digest.verse</code>，确认网格组件类与资产标识的差异。</li><li>把输入路由和 Scene Graph Navigation 放进“实验性技术验证”清单，不将它们计入可发布版本的必需功能。</li></ol>
+<div class="practice"><h3>自测与答案</h3>
+<p><b>问题一：</b>通过 Verse 创建 Entity 后，能否假设它自动带有 Transform Component？</p><details><summary>展开答案</summary><div class="answer">不能。Epic 的 Scene Graph 入门文档明确指出，通过 Verse 构造 Entity 不会自动创建 Transform Component。需要按目标场景需求添加并配置组件。</div></details>
+<p><b>问题二：</b>组件的 <code>OnBeginSimulation</code> 与设备的 <code>OnBegin()</code> 可以互换吗？</p><details><summary>展开答案</summary><div class="answer">不能。两者属于不同生命周期。组件可能在编辑模式和游戏模式运行；设备 OnBegin 面向设备开始运行后的逻辑。应按行为真正需要发生的时机选择入口。</div></details>
+<p><b>问题三：</b>44.00 的 Skeletal Mesh Component 设置开启后，能否直接认为动画可用？</p><details><summary>展开答案</summary><div class="answer">不能。不开启 Scene Graph Animation 时，骨骼网格组件显示参考姿势。组件可见与动画系统可用是两件事。</div></details>
+<p><b>问题四：</b>Scene Graph Input 是否已经适合正式发布？</p><details><summary>展开答案</summary><div class="answer">不适合把它作为发布依赖。44.00 官方发布说明和功能文档都标为 Experimental，且官方说明目前不能发布使用它的岛屿。</div></details>
+<p>过关标准：能独立画出实体/组件归属图，解释生命周期差异，识别 44.00 Skeletal Mesh 命名变化，并准确区分 Beta、Experimental 与可发布能力。</p></div>
+<p class="refs">2026-12-10 · V0.58 新增。版本核查：UEFN 44.00（2026-12-05 发布）。官方依据：<a href="https://dev.epicgames.com/documentation/fortnite/44-00-fortnite-ecosystem-updates-and-release-notes" target="_blank" rel="noopener">44.00 发布说明</a>、<a href="https://dev.epicgames.com/documentation/en-us/fortnite/getting-started-in-scene-graph-in-fortnite" target="_blank" rel="noopener">Scene Graph 入门</a>、<a href="https://dev.epicgames.com/documentation/en-us/fortnite/creating-your-own-component-using-verse-in-unreal-editor-for-fortnite" target="_blank" rel="noopener">Verse 自定义组件与生命周期</a>、<a href="https://dev.epicgames.com/documentation/fortnite/scene-graph-input-in-verse" target="_blank" rel="noopener">Scene Graph Input</a>。依据官方文档/发布说明；未在 UEFN 编译器实测；不代表通用 UE5/UE6 API。</p>
+</section>
+
 <p class="refs">2026-12-07 核查：<a href="https://dev.epicgames.com/documentation/fortnite/verse-api/versedotorg/scenegraph/component">组件参考</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-api/versedotorg/scenegraph/component/onsimulate">OnSimulate</a> · <a href="https://dev.epicgames.com/documentation/fortnite/verse-api/versedotorg/scenegraph/component/onendsimulation">OnEndSimulation</a>。适用当前公开 UEFN API，具体安装版本须核对本地 digest；不代表 UE6 原生接口已确认。场景事件传播见22.7。</p>
 <h3 id="l22-7">22.7 场景事件：沿层级传递消息</h3>
 <p class="goal">目标：能选择消息传播方向，预测接收者和停止条件，理解返回值与失败机制的区别。先修：本章22.1、<a href="#lesson12">类</a>、<a href="#lesson19">事件与并发</a>。</p>
